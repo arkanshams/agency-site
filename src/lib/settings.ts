@@ -1,0 +1,70 @@
+import { cache } from "react";
+import { prisma } from "@/lib/prisma";
+import { parseJSON } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
+
+export interface HeroSettings {
+  badge: string;
+  title: string;
+  highlight: string;
+  subtitle: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+}
+export interface StatsSettings {
+  projects: number;
+  clients: number;
+  experienceYears: number;
+  satisfaction: number;
+}
+export interface ContactSettings {
+  email: string;
+  phone: string;
+  phoneDisplay: string;
+  telegram: string;
+  whatsapp: string;
+  location: string;
+  hours: string;
+}
+
+/** Read all settings once per request and expose typed getters with fallbacks. */
+const getAllSettings = cache(async (): Promise<Record<string, unknown>> => {
+  try {
+    const rows = await prisma.siteSetting.findMany();
+    const map: Record<string, unknown> = {};
+    for (const row of rows) map[row.key] = parseJSON(row.value, null);
+    return map;
+  } catch {
+    return {};
+  }
+});
+
+export async function getHero(): Promise<HeroSettings> {
+  const all = await getAllSettings();
+  return (all.hero as HeroSettings) ?? {
+    badge: "پذیرش پروژه‌ی جدید",
+    title: siteConfig.tagline,
+    highlight: "",
+    subtitle: siteConfig.description,
+    primaryCta: { label: "درخواست پروژه", href: "/contact" },
+    secondaryCta: { label: "مشاهده نمونه‌کارها", href: "/portfolio" },
+  };
+}
+
+export async function getStats(): Promise<StatsSettings> {
+  const all = await getAllSettings();
+  return (all.stats as StatsSettings) ?? siteConfig.stats;
+}
+
+export async function getContact(): Promise<ContactSettings> {
+  const all = await getAllSettings();
+  return (all.contact as ContactSettings) ?? {
+    email: siteConfig.contact.email,
+    phone: siteConfig.contact.phone,
+    phoneDisplay: siteConfig.contact.phoneDisplay,
+    telegram: siteConfig.contact.telegram,
+    whatsapp: siteConfig.contact.whatsapp,
+    location: siteConfig.contact.location,
+    hours: siteConfig.contact.hours,
+  };
+}

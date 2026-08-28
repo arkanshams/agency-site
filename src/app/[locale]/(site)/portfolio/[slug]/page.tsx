@@ -1,0 +1,210 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, Check, Quote } from "lucide-react";
+import { getProjectBySlug, getProjects } from "@/lib/queries";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { GradientCover } from "@/components/ui/gradient-cover";
+import { Section, SectionHeading } from "@/components/ui/section";
+import { Reveal } from "@/components/ui/reveal";
+import { Markdown } from "@/components/site/markdown";
+import { Avatar } from "@/components/ui/avatar";
+import { ProjectCard } from "@/components/site/cards/project-card";
+import { CTA } from "@/components/site/sections/cta";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
+import { projectCategories } from "../../../../../../prisma/data/projects";
+
+export async function generateStaticParams() {
+  const projects = await getProjects();
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project) return {};
+  return pageMetadata({
+    title: `${project.title} — مطالعه‌ی موردی`,
+    description: project.summary,
+    path: `/portfolio/${project.slug}`,
+    ogTitle: project.title,
+  });
+}
+
+export default async function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project) notFound();
+
+  const catLabel =
+    projectCategories.find((c) => c.key === project.category)?.label ?? "پروژه";
+  const crumbs = [
+    { name: "نمونه‌کارها", url: "/portfolio" },
+    { name: project.title, url: `/portfolio/${project.slug}` },
+  ];
+
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema(crumbs)} />
+
+      {/* Hero */}
+      <section className="container-page pt-10">
+        <Breadcrumbs items={crumbs.map((c) => ({ name: c.name, href: c.url }))} />
+        <div className="mt-6">
+          <span className="mb-3 inline-block rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
+            {catLabel}
+          </span>
+          <h1 className="max-w-3xl text-3xl font-black leading-tight text-balance md:text-5xl">
+            {project.title}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+            {project.summary}
+          </p>
+        </div>
+
+        <div className="mt-8 overflow-hidden rounded-3xl border border-border shadow-soft-lg">
+          <GradientCover
+            seed={project.slug}
+            icon="Sparkles"
+            className="aspect-[21/9] w-full"
+          />
+        </div>
+      </section>
+
+      {/* Results */}
+      {project.resultsList.length > 0 && (
+        <Section className="!py-14">
+          <div className="grid gap-4 rounded-3xl border border-border bg-card p-8 shadow-soft sm:grid-cols-3">
+            {project.resultsList.map((r, i) => (
+              <Reveal key={i} delay={i} className="text-center">
+                <div className="text-3xl font-black gradient-text md:text-4xl">
+                  {r.value}
+                </div>
+                <div className="mt-1 text-sm text-muted-foreground">{r.label}</div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {/* Problem + Solution */}
+      <Section className="!pt-0">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <h2 className="mb-4 flex items-center gap-3 text-2xl font-bold">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-danger/10 text-danger text-sm font-black">
+                ؟
+              </span>
+              چالش
+            </h2>
+            <Markdown content={project.problem} />
+          </div>
+          <div>
+            <h2 className="mb-4 flex items-center gap-3 text-2xl font-bold">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-success/10 text-success">
+                <Check className="h-5 w-5" />
+              </span>
+              راهکار
+            </h2>
+            <Markdown content={project.solution} />
+          </div>
+        </div>
+      </Section>
+
+      {/* Features */}
+      {project.featuresList.length > 0 && (
+        <Section className="bg-surface">
+          <SectionHeading eyebrow="امکانات" title="چه چیزی ساخته شد" />
+          <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
+            {project.featuresList.map((f, i) => (
+              <Reveal key={i} delay={i % 2}>
+                <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="text-sm leading-7">{f}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {/* Gallery */}
+      {project.galleryList.length > 0 && (
+        <Section>
+          <SectionHeading eyebrow="گالری" title="نمایی از پروژه" />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {project.galleryList.map((g, i) => (
+              <Reveal key={i} delay={i % 3}>
+                <GradientCover
+                  seed={g}
+                  icon="LayoutDashboard"
+                  className="aspect-[4/3] w-full rounded-2xl border border-border shadow-soft"
+                />
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {/* Client quote */}
+      {project.clientQuote && (
+        <Section className="bg-surface">
+          <figure className="mx-auto max-w-3xl text-center">
+            <Quote className="mx-auto mb-6 h-12 w-12 text-primary/25" />
+            <blockquote className="text-xl font-medium leading-9 text-balance md:text-2xl">
+              «{project.clientQuote}»
+            </blockquote>
+            <figcaption className="mt-8 flex items-center justify-center gap-3">
+              <Avatar name={project.clientName || "مشتری"} size={48} />
+              <div className="text-start">
+                <div className="font-bold">{project.clientName}</div>
+                {project.clientCompany && (
+                  <div className="text-sm text-muted-foreground">
+                    {project.clientCompany}
+                  </div>
+                )}
+              </div>
+            </figcaption>
+          </figure>
+        </Section>
+      )}
+
+      {/* Related */}
+      {project.related.length > 0 && (
+        <Section>
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-bold">پروژه‌های مرتبط</h2>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+            >
+              همه
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {project.related.map((p, i) => (
+              <Reveal key={p.id} delay={i}>
+                <ProjectCard project={p} />
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <CTA />
+    </>
+  );
+}

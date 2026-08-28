@@ -1,0 +1,229 @@
+// Prisma schema — Freelancer Agency Site
+// Dev uses SQLite (zero external services). Swap `provider` to "postgresql"
+// and update DATABASE_URL to move to production without touching the models.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Admin / editor accounts. Auth is a lightweight JWT+cookie session (see src/lib/auth).
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("EDITOR") // ADMIN | EDITOR
+  avatar       String?
+  bio          String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  posts    Post[]
+  activity ActivityLog[]
+}
+
+/// A sellable service. Every service renders its own SEO landing page.
+model Service {
+  id           String  @id @default(cuid())
+  slug         String  @unique
+  title        String
+  shortDesc    String
+  icon         String  @default("Sparkles") // lucide-react icon name
+  accent       String  @default("indigo")   // theme accent key
+  heroTitle    String // H1
+  heroSubtitle String
+  overview     String // markdown
+  benefits     String  @default("[]") // JSON: [{title, description, icon}]
+  features     String  @default("[]") // JSON: string[]
+  process      String  @default("[]") // JSON: [{title, description}]
+  faqs         String  @default("[]") // JSON: [{question, answer}]
+  metaTitle    String?
+  metaDesc     String?
+  ogImage      String?
+  order        Int     @default(0)
+  featured     Boolean @default(false)
+  published    Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, order])
+}
+
+/// Portfolio case study.
+model Project {
+  id            String  @id @default(cuid())
+  slug          String  @unique
+  title         String
+  category      String  @default("web")
+  summary       String
+  cover         String?
+  problem       String // markdown
+  solution      String // markdown
+  features      String  @default("[]") // JSON: string[]
+  results       String  @default("[]") // JSON: [{value, label}]
+  gallery       String  @default("[]") // JSON: string[] (image urls)
+  clientName    String?
+  clientCompany String?
+  clientQuote   String?
+  order         Int     @default(0)
+  featured      Boolean @default(false)
+  published     Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, order])
+  @@index([category])
+}
+
+/// Blog post. Content authored as markdown in the admin panel.
+model Post {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  excerpt     String
+  content     String // markdown
+  cover       String?
+  readingTime Int       @default(1) // minutes
+  views       Int       @default(0)
+  featured    Boolean   @default(false)
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+
+  metaTitle String?
+  metaDesc  String?
+  ogImage   String?
+
+  authorId   String
+  author     User      @relation(fields: [authorId], references: [id])
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+  tags       Tag[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, publishedAt])
+  @@index([categoryId])
+}
+
+model Category {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  name        String
+  description String?
+  posts       Post[]
+}
+
+model Tag {
+  id    String @id @default(cuid())
+  slug  String @unique
+  name  String
+  posts Post[]
+}
+
+/// Client testimonial — fully managed from the admin panel.
+model Testimonial {
+  id          String  @id @default(cuid())
+  clientName  String
+  company     String?
+  avatar      String?
+  rating      Int     @default(5)
+  review      String
+  projectName String?
+  website     String?
+  order       Int     @default(0)
+  featured    Boolean @default(false)
+  approved    Boolean @default(true)
+  hidden      Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([approved, hidden, order])
+}
+
+/// Global FAQ items (home page + reused). Service-specific FAQs live on Service.faqs.
+model Faq {
+  id        String  @id @default(cuid())
+  question  String
+  answer    String
+  category  String  @default("general")
+  order     Int     @default(0)
+  published Boolean @default(true)
+}
+
+/// Inbound contact requests.
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  service   String?
+  budget    String?
+  message   String
+  read      Boolean  @default(false)
+  archived  Boolean  @default(false)
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([read, archived])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  confirmed Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+/// Flexible key/value store for site settings, SEO defaults, hero content, etc.
+/// Values are JSON strings.
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String // JSON
+  updatedAt DateTime @updatedAt
+}
+
+/// Media library entries.
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  alt       String?
+  width     Int?
+  height    Int?
+  mime      String?
+  size      Int?
+  createdAt DateTime @default(now())
+}
+
+/// 301/302 redirect manager.
+model Redirect {
+  id          String   @id @default(cuid())
+  source      String   @unique
+  destination String
+  permanent   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+/// Audit trail of admin actions.
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  meta      String? // JSON
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
