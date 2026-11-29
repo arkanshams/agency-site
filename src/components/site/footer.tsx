@@ -1,5 +1,5 @@
 import { Mail, Phone, Send, MapPin } from "lucide-react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { siteConfig, footerNav } from "@/config/site";
 import { getContact } from "@/lib/settings";
@@ -7,13 +7,12 @@ import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 
 export async function Footer() {
-  const [contact, locale, t, tNav] = await Promise.all([
+  const [contact, t, tNav] = await Promise.all([
     getContact(),
-    getLocale(),
     getTranslations("footer"),
     getTranslations("nav"),
   ]);
-  const year = new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", {
+  const year = new Intl.DateTimeFormat("fa-IR", {
     year: "numeric",
   }).format(new Date());
 

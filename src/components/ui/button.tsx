@@ -6,14 +6,14 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "gradient-brand text-white shadow-soft hover:shadow-glow hover:-translate-y-0.5 btn-shine",
+    "gradient-brand text-primary-foreground shadow-soft hover:shadow-glow hover:-translate-y-0.5 btn-shine",
   secondary:
     "bg-card text-foreground border border-border shadow-soft hover:-translate-y-0.5 hover:border-primary/40",
   outline:
     "border border-border text-foreground hover:bg-muted hover:border-primary/40",
   ghost: "text-foreground hover:bg-muted",
   white:
-    "bg-white text-indigo-700 shadow-soft hover:-translate-y-0.5 hover:shadow-soft-lg btn-shine",
+    "bg-white text-ink shadow-soft hover:-translate-y-0.5 hover:shadow-soft-lg btn-shine",
 };
 
 const sizes: Record<Size, string> = {

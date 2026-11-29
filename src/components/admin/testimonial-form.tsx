@@ -132,7 +132,7 @@ export function TestimonialForm({
         <div className="flex gap-3 border-t border-border pt-6">
           <button
             type="submit"
-            className="inline-flex h-11 items-center rounded-xl gradient-brand px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            className="inline-flex h-11 items-center rounded-xl gradient-brand px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
           >
             ذخیره
           </button>

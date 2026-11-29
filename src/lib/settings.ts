@@ -17,6 +17,15 @@ export interface StatsSettings {
   experienceYears: number;
   satisfaction: number;
 }
+/**
+ * Content mode. While `placeholder` is true the public site labels sample
+ * statistics, testimonials and case-study results as samples, so nothing
+ * invented is presented as real. Turn it off in Admin → Settings once real
+ * content has been entered.
+ */
+export interface ContentSettings {
+  placeholder: boolean;
+}
 export interface ContactSettings {
   email: string;
   phone: string;
@@ -67,4 +76,11 @@ export async function getContact(): Promise<ContactSettings> {
     location: siteConfig.contact.location,
     hours: siteConfig.contact.hours,
   };
+}
+
+export async function getContentMode(): Promise<ContentSettings> {
+  const all = await getAllSettings();
+  const c = all.content as Partial<ContentSettings> | null | undefined;
+  // Default to placeholder mode until an admin explicitly turns it off.
+  return { placeholder: c?.placeholder ?? true };
 }

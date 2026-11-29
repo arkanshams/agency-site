@@ -4,15 +4,17 @@
  * so the site looks intentional with zero external image dependencies.
  */
 
+// Blueprint palettes: ink-navy bases with saffron / teal light. White text
+// and icons always sit on a dark base, in both themes.
 const PALETTES: [string, string, string][] = [
-  ["#4f46e5", "#7c3aed", "#db2777"],
-  ["#0ea5e9", "#6366f1", "#8b5cf6"],
-  ["#059669", "#0d9488", "#0ea5e9"],
-  ["#f59e0b", "#ef4444", "#db2777"],
-  ["#8b5cf6", "#d946ef", "#f43f5e"],
-  ["#0891b2", "#2563eb", "#4f46e5"],
-  ["#e11d48", "#f97316", "#f59e0b"],
-  ["#7c3aed", "#2563eb", "#06b6d4"],
+  ["#0b1220", "#16243d", "#e8a33d"],
+  ["#0b1220", "#123236", "#2dd4bf"],
+  ["#101a2c", "#1e2f4f", "#5b8def"],
+  ["#0b1220", "#2a2416", "#f0b75a"],
+  ["#0d1626", "#0f3b3a", "#e8a33d"],
+  ["#111827", "#1d2940", "#2dd4bf"],
+  ["#0b1220", "#3a2410", "#d98a2b"],
+  ["#0c1a2a", "#173a4d", "#38bdf8"],
 ];
 
 function hash(seed: string): number {

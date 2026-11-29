@@ -49,7 +49,7 @@ export default async function PortfolioPage({
                 className={cn(
                   "rounded-full border px-5 py-2 text-sm font-medium transition-all",
                   active
-                    ? "gradient-brand border-transparent text-white shadow-soft"
+                    ? "gradient-brand border-transparent text-primary-foreground shadow-soft"
                     : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
                 )}
               >

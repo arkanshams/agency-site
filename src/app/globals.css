@@ -6,85 +6,108 @@
 /* ============================================================
    Design tokens — light theme (default)
    ============================================================ */
+/*
+ * Brand palette — "Ledger / Blueprint" identity.
+ *   Ink Navy  #0B1220  · Warm Paper #F7F5F1
+ *   Saffron   #E8A33D  (primary accent — Persian seal / craft)
+ *   Teal      #2DD4BF  (secondary tech accent)
+ *   Slate     #94A3B8  (secondary text)
+ * Change the raw values here; every component reads the semantic tokens below.
+ */
 :root {
-  --background: #fbfbfd;
-  --foreground: #0b1020;
+  --ink: #0b1220;
+  --paper: #f7f5f1;
+  --saffron: #e8a33d;
+  --teal: #2dd4bf;
+  --slate: #94a3b8;
 
-  --card: #ffffff;
-  --card-foreground: #0b1020;
+  --background: var(--paper);
+  --foreground: var(--ink);
 
-  --muted: #f2f3f7;
-  --muted-foreground: #5b6478;
+  --card: #fffdf9;
+  --card-foreground: var(--ink);
 
-  --surface: #f6f7fb;
-  --border: #e7e9f0;
-  --input: #e7e9f0;
+  --muted: #efebe3;
+  --muted-foreground: #556070;
 
-  --primary: #4f46e5;      /* indigo-600 */
-  --primary-foreground: #ffffff;
-  --primary-soft: #eef0ff;
+  --surface: #f1ede5;
+  --border: #e3ddd1;
+  --input: #ddd6c8;
 
-  --accent: #8b5cf6;       /* violet */
-  --accent-2: #d946ef;     /* fuchsia */
-  --accent-3: #06b6d4;     /* cyan */
+  /* Deeper saffron in light mode so primary text/links keep AA contrast on paper. */
+  --primary: #a8650f;
+  --primary-foreground: var(--ink);
+  --primary-soft: #f6ead4;
 
-  --ring: #4f46e5;
+  --accent: #0f8f80;       /* teal, darkened for paper */
+  --accent-2: #c2410c;     /* burnt saffron */
+  --accent-3: #0e7490;     /* blueprint cyan */
 
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
+  --ring: #c4801f;
 
-  --star: #f59e0b;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+
+  --star: #d18a1c;
+
+  /* ledger rule lines */
+  --rule: rgba(11, 18, 32, 0.10);
+  --rule-strong: rgba(11, 18, 32, 0.18);
+  --grid-line: rgba(11, 18, 32, 0.045);
 
   /* glass */
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+  --glass-bg: rgba(255, 253, 249, 0.72);
+  --glass-border: rgba(11, 18, 32, 0.07);
+  --glass-shadow: 0 8px 32px rgba(11, 18, 32, 0.07);
 
-  /* gradient */
-  --grad-brand: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 45%, #d946ef 100%);
-  --grad-soft: linear-gradient(180deg, rgba(79, 70, 229, 0.06), rgba(217, 70, 239, 0.02));
+  /* gradient — used for primary buttons/fills (ink text on top) */
+  --grad-brand: linear-gradient(135deg, #f0b75a 0%, #e8a33d 50%, #d98a2b 100%);
+  --grad-text: linear-gradient(135deg, #b8741a 0%, #a8650f 55%, #8f4f0a 100%);
+  --grad-soft: linear-gradient(180deg, rgba(232, 163, 61, 0.08), rgba(45, 212, 191, 0.02));
 }
 
-/* ============================================================
-   Design tokens — dark theme
-   ============================================================ */
 .dark {
-  --background: #070812;
-  --foreground: #e8eaf2;
+  --background: var(--ink);
+  --foreground: #e9edf5;
 
-  --card: #0f1120;
-  --card-foreground: #e8eaf2;
+  --card: #101a2c;
+  --card-foreground: #e9edf5;
 
-  --muted: #14162a;
-  --muted-foreground: #9aa3bd;
+  --muted: #142036;
+  --muted-foreground: var(--slate);
 
-  --surface: #0c0e1c;
-  --border: #1e2138;
-  --input: #262a45;
+  --surface: #0d1626;
+  --border: #1d2940;
+  --input: #263451;
 
-  --primary: #7c76ff;
-  --primary-foreground: #0b1020;
-  --primary-soft: #171a35;
+  --primary: var(--saffron);
+  --primary-foreground: var(--ink);
+  --primary-soft: #2a2416;
 
-  --accent: #a78bfa;
-  --accent-2: #e879f9;
-  --accent-3: #22d3ee;
+  --accent: var(--teal);
+  --accent-2: #f59e0b;
+  --accent-3: #38bdf8;
 
-  --ring: #7c76ff;
+  --ring: var(--saffron);
 
   --success: #22c55e;
   --warning: #f59e0b;
   --danger: #f87171;
 
-  --star: #fbbf24;
+  --star: #f2b84b;
 
-  --glass-bg: rgba(17, 20, 38, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  --rule: rgba(148, 163, 184, 0.14);
+  --rule-strong: rgba(148, 163, 184, 0.24);
+  --grid-line: rgba(148, 163, 184, 0.06);
+
+  --glass-bg: rgba(16, 26, 44, 0.62);
+  --glass-border: rgba(148, 163, 184, 0.10);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 
-  --grad-brand: linear-gradient(135deg, #7c76ff 0%, #a78bfa 45%, #e879f9 100%);
-  --grad-soft: linear-gradient(180deg, rgba(124, 118, 255, 0.10), rgba(232, 121, 249, 0.03));
+  --grad-brand: linear-gradient(135deg, #f2b85c 0%, #e8a33d 50%, #d98a2b 100%);
+  --grad-text: linear-gradient(135deg, #f7cd7f 0%, #e8a33d 55%, #d98a2b 100%);
+  --grad-soft: linear-gradient(180deg, rgba(232, 163, 61, 0.08), rgba(45, 212, 191, 0.03));
 }
 
 /* ============================================================
@@ -111,9 +134,15 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-star: var(--star);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-saffron: var(--saffron);
+  --color-teal: var(--teal);
 
   --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-lalezar), var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, monospace;
 
   --radius-sm: 0.5rem;
@@ -125,7 +154,7 @@
 
   --shadow-soft: 0 2px 8px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
   --shadow-soft-lg: 0 8px 30px rgba(15, 23, 42, 0.10), 0 30px 60px rgba(15, 23, 42, 0.08);
-  --shadow-glow: 0 0 0 1px rgba(124, 118, 255, 0.2), 0 8px 40px rgba(124, 118, 255, 0.25);
+  --shadow-glow: 0 0 0 1px rgba(232, 163, 61, 0.25), 0 8px 40px rgba(232, 163, 61, 0.22);
 
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.6s ease both;
@@ -201,10 +230,19 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
-  h1, h2, h3, h4 {
+  /* Persian script: never apply negative tracking (it breaks letter joins).
+     Lalezar is a single-weight display face — only for h1/h2, no faux bold. */
+  h1, h2 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-weight: 400;
+    font-synthesis-weight: none;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+  h3, h4 {
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    line-height: 1.6;
   }
   /* Better numerals for Persian mixed content */
   input, textarea, button, select {
@@ -235,7 +273,7 @@
   }
 
   .gradient-text {
-    background: var(--grad-brand);
+    background: var(--grad-text);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -243,6 +281,41 @@
 
   .gradient-brand {
     background: var(--grad-brand);
+  }
+
+  /* Always-dark ink panel with a blueprint grid — for CTA / newsletter blocks.
+     Stays dark in both themes so white text and saffron accents read well. */
+  .panel-ink {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgba(232, 163, 61, 0.22), transparent 60%),
+      radial-gradient(50% 70% at 0% 100%, rgba(45, 212, 191, 0.14), transparent 60%),
+      #0b1220;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    color: #f1f4f9;
+  }
+  .panel-ink::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+
+  /* Ledger: structured rows with hairline rules + tabular monospace figures. */
+  .ledger-row + .ledger-row {
+    border-top: 1px dashed var(--rule-strong);
+  }
+  .ledger-figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
   }
 
   .card-surface {
@@ -294,6 +367,9 @@
     line-height: 1.85;
   }
   .prose-content h2 {
+    /* Long-form reading: body face, not the display face. */
+    font-family: var(--font-sans);
+    font-weight: 800;
     font-size: 1.6rem;
     margin-top: 2.5rem;
     margin-bottom: 1rem;

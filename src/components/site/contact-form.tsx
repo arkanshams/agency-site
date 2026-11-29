@@ -186,7 +186,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn-shine mt-6 flex h-13 w-full items-center justify-center gap-2 rounded-full gradient-brand text-base font-semibold text-white shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-glow disabled:opacity-60"
+        className="btn-shine mt-6 flex h-13 w-full items-center justify-center gap-2 rounded-full gradient-brand text-base font-semibold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-glow disabled:opacity-60"
       >
         {isSubmitting ? (
           <Loader2 className="h-5 w-5 animate-spin" />

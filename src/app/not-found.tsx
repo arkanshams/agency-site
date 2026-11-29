@@ -1,3 +1,4 @@
+import Link from "next/link";
 import "./globals.css";
 
 // Global fallback for routes outside any locale. The localized, chrome-wrapped
@@ -9,12 +10,12 @@ export default function GlobalNotFound() {
         <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
           <span className="text-7xl font-black gradient-text">۴۰۴</span>
           <h1 className="text-xl font-bold">صفحه پیدا نشد</h1>
-          <a
+          <Link
             href="/"
-            className="rounded-full gradient-brand px-6 py-3 text-sm font-semibold text-white"
+            className="rounded-full gradient-brand px-6 py-3 text-sm font-semibold text-primary-foreground"
           >
             بازگشت به خانه
-          </a>
+          </Link>
         </div>
       </body>
     </html>

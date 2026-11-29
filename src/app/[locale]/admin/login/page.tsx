@@ -36,9 +36,6 @@ export default async function AdminLoginPage({
 
           <LoginForm from={from} />
 
-          <div className="mt-6 rounded-xl bg-muted/60 p-3 text-center text-xs text-muted-foreground">
-            دموی مدیریت: <span dir="ltr">admin@ariandev.ir</span> / admin1234
-          </div>
         </div>
       </div>
     </div>

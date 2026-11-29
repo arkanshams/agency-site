@@ -21,7 +21,7 @@ export function AdminHeader({
       {action && (
         <Link
           href={action.href}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl gradient-brand px-5 text-sm font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl gradient-brand px-5 text-sm font-semibold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5"
         >
           {action.label}
         </Link>
@@ -120,7 +120,7 @@ export function EmptyState({
       {action && (
         <Link
           href={action.href}
-          className="mt-5 inline-flex items-center gap-2 rounded-xl gradient-brand px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl gradient-brand px-5 py-2.5 text-sm font-semibold text-primary-foreground"
         >
           {action.label}
         </Link>

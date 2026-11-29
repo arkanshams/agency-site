@@ -53,7 +53,7 @@ export function Pagination({
           className={cn(
             linkBase,
             p === page
-              ? "gradient-brand border-transparent text-white"
+              ? "gradient-brand border-transparent text-primary-foreground"
               : "hover:bg-muted"
           )}
         >

@@ -1,15 +1,12 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { toFaDigits } from "@/lib/utils";
 
 export async function Process() {
-  const [t, locale] = await Promise.all([
-    getTranslations("process"),
-    getLocale(),
-  ]);
+  const t = await getTranslations("process");
   const steps = t.raw("steps") as { title: string; description: string }[];
-  const num = (n: number) => (locale === "fa" ? toFaDigits(n) : String(n));
+  const num = (n: number) => toFaDigits(n);
 
   return (
     <Section>

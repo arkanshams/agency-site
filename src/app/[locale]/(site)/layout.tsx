@@ -3,16 +3,18 @@ import { Footer } from "@/components/site/footer";
 import { FloatingContact } from "@/components/site/floating-contact";
 import { CookieConsent } from "@/components/site/cookie-consent";
 import { Analytics } from "@/components/site/analytics";
-import { getContact } from "@/lib/settings";
+import { SampleNotice } from "@/components/site/sample-notice";
+import { getContact, getContentMode } from "@/lib/settings";
 
 export default async function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const contact = await getContact();
+  const [contact, content] = await Promise.all([getContact(), getContentMode()]);
   return (
     <div className="flex min-h-screen flex-col">
+      {content.placeholder && <SampleNotice />}
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

@@ -24,7 +24,7 @@ export default async function NotFound() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full gradient-brand px-7 text-sm font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full gradient-brand px-7 text-sm font-semibold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5"
           >
             <Home className="h-4 w-4" />
             {t("home")}

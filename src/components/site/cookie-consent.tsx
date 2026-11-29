@@ -50,7 +50,7 @@ export function CookieConsent() {
                 <div className="mt-4 flex items-center gap-2">
                   <button
                     onClick={() => choose("accepted")}
-                    className="btn-shine inline-flex h-9 items-center justify-center rounded-full gradient-brand px-5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
+                    className="btn-shine inline-flex h-9 items-center justify-center rounded-full gradient-brand px-5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
                   >
                     {t("accept")}
                   </button>

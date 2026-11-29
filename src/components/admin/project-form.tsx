@@ -106,7 +106,7 @@ export function ProjectForm({
             <input id="cover" name="cover" dir="ltr" defaultValue={project?.cover ?? ""} className={`${field} text-start`} />
           </div>
           <div className="flex gap-3 border-t border-border pt-4">
-            <button type="submit" className="inline-flex h-11 flex-1 items-center justify-center rounded-xl gradient-brand px-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+            <button type="submit" className="inline-flex h-11 flex-1 items-center justify-center rounded-xl gradient-brand px-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
               ذخیره
             </button>
             <Link href="/admin/projects" className="inline-flex h-11 items-center rounded-xl border border-border px-4 text-sm font-medium transition-colors hover:bg-muted">

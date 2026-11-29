@@ -1,4 +1,4 @@
-import { getHero, getStats, getContact } from "@/lib/settings";
+import { getHero, getStats, getContact, getContentMode } from "@/lib/settings";
 import { AdminHeader, AdminCard } from "@/components/admin/ui";
 import { updateSettings } from "@/lib/actions/settings";
 
@@ -9,10 +9,11 @@ const field =
 const label = "mb-2 block text-sm font-medium";
 
 export default async function SettingsPage() {
-  const [hero, stats, contact] = await Promise.all([
+  const [hero, stats, contact, content] = await Promise.all([
     getHero(),
     getStats(),
     getContact(),
+    getContentMode(),
   ]);
 
   return (
@@ -23,6 +24,23 @@ export default async function SettingsPage() {
       />
 
       <form action={updateSettings} className="space-y-6">
+        {/* Content mode */}
+        <AdminCard className="space-y-3 p-6">
+          <h2 className="font-bold">حالت محتوا</h2>
+          <label className="flex items-start gap-3 text-sm leading-7">
+            <input
+              type="checkbox"
+              name="content_placeholder"
+              defaultChecked={content.placeholder}
+              className="mt-1.5 h-4 w-4 accent-[var(--primary)]"
+            />
+            <span>
+              محتوای نمونه فعال است — آمار، نظرات مشتریان و نتایج نمونه‌کارها در سایت با برچسب
+              «نمونه» نمایش داده می‌شوند. پس از وارد کردن اطلاعات واقعی، این گزینه را خاموش کنید.
+            </span>
+          </label>
+        </AdminCard>
+
         {/* Hero */}
         <AdminCard className="space-y-5 p-6">
           <h2 className="font-bold">بخش هیرو (صفحه‌ی اصلی)</h2>
@@ -126,7 +144,7 @@ export default async function SettingsPage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex h-12 items-center rounded-xl gradient-brand px-8 text-sm font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+            className="inline-flex h-12 items-center rounded-xl gradient-brand px-8 text-sm font-semibold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5"
           >
             ذخیره‌ی تنظیمات
           </button>

@@ -5,6 +5,7 @@ import { projects } from "./data/projects";
 import { testimonials } from "./data/testimonials";
 import { faqs } from "./data/faqs";
 import { categories, tags, posts } from "./data/posts";
+import { siteConfig } from "../src/config/site";
 
 const prisma = new PrismaClient();
 
@@ -22,13 +23,15 @@ async function main() {
     update: {},
     create: {
       email: "admin@ariandev.ir",
-      name: "آرین رضایی",
+      name: siteConfig.brand,
       role: "ADMIN",
       passwordHash,
-      bio: "مهندس نرم‌افزار و توسعه‌دهنده‌ی راهکارهای کسب‌وکار با بیش از ۸ سال تجربه.",
+      bio: siteConfig.role,
     },
   });
   console.log(`👤 Admin: ${admin.email} (password: admin1234)`);
+
+  await removeLegacyPlaceholders(admin.id);
 
   // --- Services ---
   for (const s of services) {
@@ -214,38 +217,82 @@ async function main() {
       primaryCta: { label: "درخواست پروژه", href: "/contact" },
       secondaryCta: { label: "مشاهده نمونه‌کارها", href: "/portfolio" },
     },
-    stats: {
-      projects: 120,
-      clients: 80,
-      experienceYears: 8,
-      satisfaction: 98,
-    },
+    // Sample figures — labelled "اعداد نمونه" on the site while content mode
+    // is "placeholder". Replace with real numbers in Admin → Settings.
+    stats: siteConfig.stats,
     contact: {
-      email: "hello@ariandev.ir",
-      phone: "+989120000000",
-      phoneDisplay: "۰۹۱۲ ۰۰۰ ۰۰۰۰",
-      telegram: "https://t.me/ariandev",
-      whatsapp: "https://wa.me/989120000000",
-      location: "تهران، ایران — همکاری دورکاری با سراسر جهان",
-      hours: "شنبه تا چهارشنبه، ۹ تا ۱۸",
+      email: siteConfig.contact.email,
+      phone: siteConfig.contact.phone,
+      phoneDisplay: siteConfig.contact.phoneDisplay,
+      telegram: siteConfig.contact.telegram,
+      whatsapp: siteConfig.contact.whatsapp,
+      location: siteConfig.contact.location,
+      hours: siteConfig.contact.hours,
     },
     seo: {
-      defaultTitle:
-        "آرین رضایی | طراحی وب‌سایت، نرم‌افزار سفارشی و اتوماسیون کسب‌وکار",
-      defaultDescription:
-        "طراحی و ساخت وب‌سایت، فروشگاه، اپلیکیشن وب، ربات تلگرام و اتوماسیون کسب‌وکار با تمرکز بر رشد فروش شما.",
+      defaultTitle: siteConfig.seo.defaultTitle,
+      defaultDescription: siteConfig.description,
     },
+    content: { placeholder: true },
   };
+  // Create-only: re-seeding never overwrites settings edited in the admin panel.
   for (const [key, value] of Object.entries(settings)) {
     await prisma.siteSetting.upsert({
       where: { key },
-      update: { value: JSON.stringify(value) },
+      update: {},
       create: { key, value: JSON.stringify(value) },
     });
   }
   console.log(`⚙️  Settings: ${Object.keys(settings).length}`);
 
   console.log("✅ Seed complete.");
+}
+
+/**
+ * Earlier seeds shipped invented client names, companies and results, plus a
+ * fictional owner persona. Remove exactly those untouched rows so existing
+ * databases converge on the clearly-labelled sample content. Matching is by
+ * the legacy slugs / names only, so real content is never touched.
+ */
+async function removeLegacyPlaceholders(adminId: string) {
+  const legacySlugs = [
+    "artad-online-store",
+    "hamrah-clinic-booking",
+    "novin-crm",
+    "bazaar-telegram-bot",
+    "melk-real-estate",
+    "rasad-price-dashboard",
+  ];
+  const legacyClients = [
+    "مهندس کریمی",
+    "دکتر موسوی",
+    "خانم رحیمی",
+    "آقای صادقی",
+    "مهندس احمدی",
+    "آقای نوروزی",
+    "خانم حسینی",
+    "آقای فتحی",
+  ];
+  const p = await prisma.project.deleteMany({ where: { slug: { in: legacySlugs } } });
+  const t = await prisma.testimonial.deleteMany({
+    where: { clientName: { in: legacyClients } },
+  });
+
+  // Settings rows that still carry the fictional persona's details.
+  const rows = await prisma.siteSetting.findMany();
+  const stale = rows.filter((r) => /ariandev|آرین رضایی/.test(r.value)).map((r) => r.key);
+  if (stale.length) await prisma.siteSetting.deleteMany({ where: { key: { in: stale } } });
+
+  await prisma.user.updateMany({
+    where: { id: adminId, name: "آرین رضایی" },
+    data: { name: siteConfig.brand, bio: siteConfig.role },
+  });
+
+  if (p.count || t.count || stale.length) {
+    console.log(
+      `🧹 Removed legacy placeholders: ${p.count} projects, ${t.count} testimonials, settings [${stale.join(", ")}]`
+    );
+  }
 }
 
 main()

@@ -39,7 +39,7 @@ export const siteConfig = {
     linkedin: "https://linkedin.com/in/",
     twitter: "https://twitter.com/",
     instagram: "https://instagram.com/",
-    telegram: "https://t.me/ariandev",
+    telegram: "https://t.me/Arkan_Shams",
   },
 
   // --- Trust stats (also editable via admin settings) ---

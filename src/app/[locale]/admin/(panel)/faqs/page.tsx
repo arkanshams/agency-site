@@ -34,7 +34,7 @@ export default async function AdminFaqsPage() {
             <input name="order" type="number" placeholder="ترتیب" defaultValue={0} className={`${field} sm:w-32`} />
             <button
               type="submit"
-              className="inline-flex h-11 items-center gap-2 rounded-xl gradient-brand px-5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="inline-flex h-11 items-center gap-2 rounded-xl gradient-brand px-5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
               <Plus className="h-4 w-4" />
               افزودن

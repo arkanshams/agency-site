@@ -15,7 +15,7 @@ export function Logo({
       className={cn("group inline-flex items-center gap-2.5", className)}
       aria-label={siteConfig.brand}
     >
-      <span className="relative grid h-9 w-9 place-items-center rounded-xl gradient-brand text-white shadow-soft transition-transform duration-300 group-hover:scale-105">
+      <span className="relative grid h-9 w-9 place-items-center rounded-xl gradient-brand text-primary-foreground shadow-soft transition-transform duration-300 group-hover:scale-105">
         <span className="text-lg font-black leading-none">آ</span>
       </span>
       {showText && (

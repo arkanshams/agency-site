@@ -5,7 +5,7 @@ import "server-only";
  *
  * Configure with env vars:
  *   RESEND_API_KEY   – your Resend API key (get one free at resend.com)
- *   MAIL_FROM        – verified sender, e.g. "آرین رضایی <hello@ariandev.ir>"
+ *   MAIL_FROM        – verified sender, e.g. "Your Name <hello@example.com>"
  *   MAIL_TO          – where contact notifications are delivered (owner inbox)
  *
  * If RESEND_API_KEY is missing, email is skipped gracefully (logged in dev) so
@@ -97,7 +97,7 @@ export function contactNotificationHtml(data: {
 
   return `<!doctype html><html dir="rtl" lang="fa"><body style="margin:0;background:#f1f5f9;font-family:Tahoma,Arial,sans-serif">
   <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
-    <div style="background:linear-gradient(135deg,#4f46e5,#8b5cf6,#d946ef);padding:24px 28px;color:#fff">
+    <div style="background:linear-gradient(135deg,#0b1220,#16243d);padding:24px 28px;color:#f1f4f9;border-bottom:3px solid #e8a33d">
       <div style="font-size:18px;font-weight:800">درخواست پروژه‌ی جدید 🎉</div>
       <div style="opacity:.85;font-size:13px;margin-top:4px">یک پیام جدید از فرم تماس سایت</div>
     </div>
@@ -120,7 +120,7 @@ export function contactNotificationHtml(data: {
 export function contactAutoReplyHtml(name: string, brand: string): string {
   return `<!doctype html><html dir="rtl" lang="fa"><body style="margin:0;background:#f1f5f9;font-family:Tahoma,Arial,sans-serif">
   <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
-    <div style="background:linear-gradient(135deg,#4f46e5,#8b5cf6,#d946ef);padding:24px 28px;color:#fff;font-size:18px;font-weight:800">${esc(brand)}</div>
+    <div style="background:linear-gradient(135deg,#0b1220,#16243d);padding:24px 28px;color:#f1f4f9;border-bottom:3px solid #e8a33d;font-size:18px;font-weight:800">${esc(brand)}</div>
     <div style="padding:24px 28px;color:#0f172a;line-height:2;font-size:14px">
       <p>سلام ${esc(name)} عزیز،</p>
       <p>پیام شما با موفقیت دریافت شد. ممنون که تماس گرفتید 🙏</p>

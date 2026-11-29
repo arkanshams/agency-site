@@ -182,9 +182,9 @@ export default async function PostPage({
             </div>
 
             {/* Newsletter */}
-            <div className="mt-8 rounded-2xl gradient-brand p-6 text-white shadow-soft sm:p-8">
+            <div className="mt-8 rounded-2xl panel-ink p-6 shadow-soft sm:p-8">
               <h3 className="text-lg font-bold">این مطلب مفید بود؟</h3>
-              <p className="mt-2 max-w-md text-sm text-white/85">
+              <p className="mt-2 max-w-md text-sm text-slate-300">
                 در خبرنامه عضو شوید تا جدیدترین مقالات و نکات کسب‌وکار را دریافت کنید.
               </p>
               <div className="mt-4 max-w-md">

@@ -1,6 +1,5 @@
 import { Hero } from "@/components/site/sections/hero";
 import { Logos } from "@/components/site/sections/logos";
-import { Stats } from "@/components/site/sections/stats";
 import { FeaturedServices } from "@/components/site/sections/featured-services";
 import { WhyChoose } from "@/components/site/sections/why-choose";
 import { Process } from "@/components/site/sections/process";
@@ -22,7 +21,6 @@ export default function HomePage() {
       <JsonLd data={[organizationSchema(), personSchema(), websiteSchema()]} />
       <Hero />
       <Logos />
-      <Stats />
       <FeaturedServices />
       <WhyChoose />
       <Process />

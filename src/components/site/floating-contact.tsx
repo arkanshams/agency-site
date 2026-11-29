@@ -70,7 +70,7 @@ export function FloatingContact({
         onClick={() => setOpen((v) => !v)}
         aria-label="راه‌های ارتباطی"
         aria-expanded={open}
-        className="grid h-14 w-14 place-items-center rounded-full gradient-brand text-white shadow-soft-lg transition-transform hover:scale-105"
+        className="grid h-14 w-14 place-items-center rounded-full gradient-brand text-primary-foreground shadow-soft-lg transition-transform hover:scale-105"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

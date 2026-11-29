@@ -116,7 +116,7 @@ export function PostForm({
           <div className="flex gap-3 border-t border-border pt-4">
             <button
               type="submit"
-              className="inline-flex h-11 flex-1 items-center justify-center rounded-xl gradient-brand px-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="inline-flex h-11 flex-1 items-center justify-center rounded-xl gradient-brand px-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
               ذخیره
             </button>

@@ -8,7 +8,6 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { LanguageSwitcher } from "@/components/ui/language-switcher";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -34,9 +33,13 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  // Close the mobile menu on navigation (state adjusted during render rather
+  // than in an effect, to avoid a cascading re-render).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -77,11 +80,10 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher />
           <ThemeToggle />
           <Link
             href="/contact"
-            className="hidden items-center gap-2 rounded-full gradient-brand px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all hover:shadow-glow hover:-translate-y-0.5 btn-shine sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full gradient-brand px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition-all hover:shadow-glow hover:-translate-y-0.5 btn-shine sm:inline-flex"
           >
             {tA("requestProject")}
             <ArrowLeft className="h-4 w-4" />
@@ -125,7 +127,7 @@ export function Navbar() {
               <li className="mt-2">
                 <Link
                   href="/contact"
-                  className="flex items-center justify-center gap-2 rounded-xl gradient-brand px-4 py-3 text-sm font-semibold text-white"
+                  className="flex items-center justify-center gap-2 rounded-xl gradient-brand px-4 py-3 text-sm font-semibold text-primary-foreground"
                 >
                   {tA("requestProject")}
                   <ArrowLeft className="h-4 w-4" />

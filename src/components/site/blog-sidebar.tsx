@@ -78,9 +78,9 @@ export async function BlogSidebar({ query }: { query?: string }) {
       </div>
 
       {/* Newsletter */}
-      <div className="rounded-2xl gradient-brand p-6 text-white shadow-soft">
+      <div className="rounded-2xl panel-ink p-6 shadow-soft">
         <h3 className="font-bold">خبرنامه</h3>
-        <p className="mt-2 text-sm text-white/85">
+        <p className="mt-2 text-sm text-slate-300">
           جدیدترین مقالات را در ایمیل خود دریافت کنید.
         </p>
         <div className="mt-4">

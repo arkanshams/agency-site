@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "motion/react";
-import { useLocale } from "next-intl";
 import { toFaDigits } from "@/lib/utils";
 
 export function Counter({
@@ -19,8 +18,7 @@ export function Counter({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const [display, setDisplay] = useState(0);
-  const locale = useLocale();
-  const fmt = (n: number) => (locale === "fa" ? toFaDigits(n) : String(n));
+  const fmt = (n: number) => toFaDigits(n);
 
   useEffect(() => {
     if (!inView) return;

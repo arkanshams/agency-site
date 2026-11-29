@@ -17,7 +17,6 @@ async function uniqueSlug(base: string, excludeId?: string): Promise<string> {
   const root = slugify(base) || "post";
   let slug = root;
   let n = 2;
-  // eslint-disable-next-line no-constant-condition
   while (true) {
     const existing = await prisma.post.findUnique({ where: { slug } });
     if (!existing || existing.id === excludeId) return slug;

@@ -1,4 +1,4 @@
-import { Vazirmatn, JetBrains_Mono } from "next/font/google";
+import { Vazirmatn, Lalezar, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -9,6 +9,12 @@ import { themeScript } from "@/components/ui/theme-toggle";
 const vazir = Vazirmatn({
   subsets: ["arabic", "latin"],
   variable: "--font-vazir",
+  display: "swap",
+});
+const lalezar = Lalezar({
+  weight: "400",
+  subsets: ["arabic", "latin"],
+  variable: "--font-lalezar",
   display: "swap",
 });
 const mono = JetBrains_Mono({
@@ -32,14 +38,12 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const dir = locale === "fa" ? "rtl" : "ltr";
-
   return (
     <html
-      lang={locale}
-      dir={dir}
+      lang="fa"
+      dir="rtl"
       suppressHydrationWarning
-      className={`${vazir.variable} ${mono.variable} h-full antialiased`}
+      className={`${vazir.variable} ${lalezar.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

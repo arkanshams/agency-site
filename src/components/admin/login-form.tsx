@@ -25,7 +25,6 @@ export function LoginForm({ from }: { from: string }) {
           dir="ltr"
           required
           autoComplete="email"
-          defaultValue="admin@ariandev.ir"
           className="h-12 w-full rounded-xl border border-input bg-background px-4 text-start text-sm outline-none transition-colors focus:border-primary"
         />
       </div>
@@ -56,7 +55,7 @@ export function LoginForm({ from }: { from: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="btn-shine flex h-12 w-full items-center justify-center gap-2 rounded-xl gradient-brand text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+        className="btn-shine flex h-12 w-full items-center justify-center gap-2 rounded-xl gradient-brand text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60"
       >
         {pending ? (
           <Loader2 className="h-5 w-5 animate-spin" />

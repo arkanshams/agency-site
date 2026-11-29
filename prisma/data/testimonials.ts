@@ -1,3 +1,11 @@
+/**
+ * PLACEHOLDER testimonials.
+ *
+ * These are clearly-labelled samples so the layout can be reviewed before real
+ * client feedback exists. They name no real person or company and make no
+ * measurable claims. Replace them from Admin → Testimonials (or here, then
+ * re-seed) with genuine, client-approved reviews.
+ */
 export interface TestimonialSeed {
   clientName: string;
   company?: string;
@@ -9,85 +17,67 @@ export interface TestimonialSeed {
   featured: boolean;
 }
 
+const SAMPLE_NAME = "مشتری نمونه";
+
 export const testimonials: TestimonialSeed[] = [
   {
-    clientName: "مهندس کریمی",
-    company: "فروشگاه آرتاد",
+    clientName: SAMPLE_NAME,
+    company: "فروشگاه اینترنتی",
     rating: 5,
     review:
-      "همکاری با آرین یکی از بهترین تصمیم‌های کسب‌وکار ما بود. فروشگاه جدید نه‌تنها زیبا شد، بلکه فروش آنلاین‌مان در سه ماه دو برابر شد. همه‌چیز دقیق، به‌موقع و حرفه‌ای پیش رفت.",
-    projectName: "فروشگاه اینترنتی آرتاد",
+      "متن نمونه: نظر مشتری درباره‌ی روند همکاری، کیفیت تحویل و پشتیبانی پس از راه‌اندازی فروشگاه اینترنتی در این قسمت قرار می‌گیرد.",
+    projectName: "فروشگاه اینترنتی",
     order: 1,
     featured: true,
   },
   {
-    clientName: "دکتر موسوی",
-    company: "کلینیک همراه",
+    clientName: SAMPLE_NAME,
+    company: "کلینیک / مرکز درمانی",
     rating: 5,
     review:
-      "سامانه‌ی نوبت‌دهی که ساخت، واقعاً زندگی تیم ما را عوض کرد. بیماران راحت نوبت می‌گیرند و منشی ما دیگر گرفتار تلفن نیست. پشتیبانی بعد از تحویل هم عالی بوده.",
-    projectName: "سامانه نوبت‌دهی",
+      "متن نمونه: تجربه‌ی مشتری از سامانه‌ی نوبت‌دهی آنلاین و تأثیر آن بر کار روزمره‌ی تیم پذیرش در این قسمت نوشته می‌شود.",
+    projectName: "سامانه‌ی نوبت‌دهی",
     order: 2,
     featured: true,
   },
   {
-    clientName: "خانم رحیمی",
-    company: "گروه بازرگانی نوین",
+    clientName: SAMPLE_NAME,
+    company: "شرکت بازرگانی",
     rating: 5,
     review:
-      "CRM اختصاصی دقیقاً همان چیزی بود که نیاز داشتیم. آرین فرایند فروش ما را کامل فهمید و سیستمی ساخت که تیم فروش عاشقش شده. دیگر هیچ سرنخی گم نمی‌شود.",
+      "متن نمونه: بازخورد تیم فروش درباره‌ی CRM اختصاصی و نحوه‌ی پیگیری سرنخ‌ها پس از راه‌اندازی سیستم در این قسمت قرار می‌گیرد.",
     projectName: "CRM اختصاصی",
     order: 3,
     featured: true,
   },
   {
-    clientName: "آقای صادقی",
-    company: "فروشگاه بازار",
+    clientName: SAMPLE_NAME,
+    company: "فروشگاه تلگرامی",
     rating: 5,
     review:
-      "ربات تلگرامی که ساخت مثل یک کارمند تمام‌وقت شبانه‌روز سفارش می‌گیرد. خیلی سریع، دقیق و بدون دردسر. ارزشش را چند برابر داشت.",
+      "متن نمونه: نظر مشتری درباره‌ی ربات فروش تلگرام و خودکارشدن ثبت سفارش‌ها در این قسمت نوشته می‌شود.",
     projectName: "ربات فروش تلگرام",
     order: 4,
     featured: true,
   },
   {
-    clientName: "مهندس احمدی",
-    company: "املاک ملک‌یاب",
+    clientName: SAMPLE_NAME,
+    company: "آژانس املاک",
     rating: 5,
     review:
-      "پلتفرم املاک ما حالا مرجع اصلی مشتری‌ها شده. جست‌وجو و نقشه فوق‌العاده کار می‌کنند و در گوگل هم رتبه‌ی خیلی خوبی گرفتیم. یک همکار فنی واقعی.",
+      "متن نمونه: تجربه‌ی همکاری در طراحی و ساخت پلتفرم آگهی املاک در این قسمت قرار می‌گیرد.",
     projectName: "پلتفرم املاک",
     order: 5,
-    featured: true,
+    featured: false,
   },
   {
-    clientName: "آقای نوروزی",
-    company: "بازرگانی رصد",
+    clientName: SAMPLE_NAME,
+    company: "شرکت توزیع کالا",
     rating: 5,
     review:
-      "داشبورد رصد قیمت رقبا به ما یک مزیت رقابتی واقعی داد. کاری که قبلاً روزها طول می‌کشید، حالا خودکار و لحظه‌ای انجام می‌شود. تخصص و تعهدش ستودنی است.",
-    projectName: "داشبورد رصد قیمت",
+      "متن نمونه: بازخورد مشتری درباره‌ی داشبورد پایش قیمت و گزارش‌های خودکار در این قسمت نوشته می‌شود.",
+    projectName: "داشبورد پایش قیمت",
     order: 6,
     featured: false,
-  },
-  {
-    clientName: "خانم حسینی",
-    company: "آموزشگاه آینده",
-    rating: 5,
-    review:
-      "سایت و سیستم ثبت‌نام آنلاین آموزشگاه را ساخت و همه‌چیز را ساده و منظم کرد. برخورد حرفه‌ای و مشاوره‌ی صادقانه‌اش باعث شد با خیال راحت پروژه را بسپارم.",
-    projectName: "سامانه ثبت‌نام آموزشی",
-    order: 7,
-    featured: false,
-  },
-  {
-    clientName: "آقای فتحی",
-    company: "استارتاپ پیوند",
-    rating: 5,
-    review:
-      "از ایده تا محصول نهایی کنارمان بود. معماری تمیز و مستندسازی خوبی که تحویل داد، باعث شد توسعه‌ی بعدی محصول هم راحت باشد. کاملاً به یک همکار بلندمدت تبدیل شد.",
-    projectName: "توسعه محصول استارتاپی",
-    order: 8,
-    featured: true,
   },
 ];

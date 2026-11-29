@@ -106,7 +106,7 @@ export default async function EditServicePage({
               <input id="accent" name="accent" dir="ltr" defaultValue={service.accent} className={`${field} text-start`} />
             </div>
             <div className="flex gap-3 border-t border-border pt-4">
-              <button type="submit" className="inline-flex h-11 flex-1 items-center justify-center rounded-xl gradient-brand px-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+              <button type="submit" className="inline-flex h-11 flex-1 items-center justify-center rounded-xl gradient-brand px-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
                 ذخیره
               </button>
               <Link href="/admin/services" className="inline-flex h-11 items-center rounded-xl border border-border px-4 text-sm font-medium transition-colors hover:bg-muted">

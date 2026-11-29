@@ -34,7 +34,7 @@ export async function GET(req: Request) {
           justifyContent: "space-between",
           padding: "80px",
           background:
-            "linear-gradient(135deg, #0b1020 0%, #171a35 55%, #2a1a4a 100%)",
+            "linear-gradient(135deg, #0b1220 0%, #101a2c 55%, #16243d 100%)",
           fontFamily: font ? "Vazirmatn" : "sans-serif",
           direction: "rtl",
         }}
@@ -75,7 +75,7 @@ export async function GET(req: Request) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg,#7c76ff,#e879f9)",
+              background: "linear-gradient(135deg,#f0b75a,#d98a2b)",
               color: "white",
               fontSize: 52,
               fontWeight: 900,

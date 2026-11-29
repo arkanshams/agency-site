@@ -14,8 +14,9 @@ export function Avatar({
 }) {
   const { background } = coverGradient(name);
   if (src) {
-    // eslint-disable-next-line @next/next/no-img-element
     return (
+      // Admin-uploaded avatars of arbitrary origin; tiny and lazy-loaded.
+      // eslint-disable-next-line @next/next/no-img-element
       <img
         src={src}
         alt={name}

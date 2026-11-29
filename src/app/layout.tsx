@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  alternates: { canonical: "/", languages: { fa: "/", en: "/en" } },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
@@ -45,15 +45,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
-    { media: "(prefers-color-scheme: dark)", color: "#070812" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
-// Root layout is a pass-through; <html>/<body> live in app/[locale]/layout.tsx
-// (required for per-locale lang/dir with next-intl routing).
+// Root layout is a pass-through; <html lang="fa" dir="rtl"> lives in
+// app/[locale]/layout.tsx (the single internal `fa` segment used by next-intl).
 export default function RootLayout({
   children,
 }: {

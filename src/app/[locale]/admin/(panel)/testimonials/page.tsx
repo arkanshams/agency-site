@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Star, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { toFaDigits, truncate, cn } from "@/lib/utils";
+import { truncate, cn } from "@/lib/utils";
 import { AdminHeader, AdminCard, EmptyState } from "@/components/admin/ui";
 import { Avatar } from "@/components/ui/avatar";
 import {

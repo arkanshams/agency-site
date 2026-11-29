@@ -50,7 +50,7 @@ export function NewsletterForm() {
       <button
         type="submit"
         disabled={state === "loading"}
-        className="grid h-11 w-12 shrink-0 place-items-center rounded-xl gradient-brand text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+        className="grid h-11 w-12 shrink-0 place-items-center rounded-xl gradient-brand text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         aria-label="عضویت در خبرنامه"
       >
         {state === "loading" ? (

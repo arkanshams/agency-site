@@ -76,7 +76,7 @@ export default async function ServiceDetailPage({
           </div>
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="mb-6 grid h-16 w-16 place-items-center rounded-2xl gradient-brand text-white shadow-soft">
+              <div className="mb-6 grid h-16 w-16 place-items-center rounded-2xl gradient-brand text-primary-foreground shadow-soft">
                 <Icon name={service.icon} className="h-8 w-8" />
               </div>
               <h1 className="max-w-2xl text-3xl font-black leading-tight text-balance md:text-4xl lg:text-5xl">
@@ -88,7 +88,7 @@ export default async function ServiceDetailPage({
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/contact"
-                  className="btn-shine inline-flex h-12 items-center justify-center gap-2 rounded-full gradient-brand px-7 text-sm font-semibold text-white shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-glow"
+                  className="btn-shine inline-flex h-12 items-center justify-center gap-2 rounded-full gradient-brand px-7 text-sm font-semibold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-glow"
                 >
                   درخواست این خدمت
                   <ArrowLeft className="h-4 w-4" />
@@ -125,7 +125,7 @@ export default async function ServiceDetailPage({
               </p>
               <Link
                 href="/contact"
-                className="mt-5 flex h-12 items-center justify-center gap-2 rounded-full gradient-brand text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+                className="mt-5 flex h-12 items-center justify-center gap-2 rounded-full gradient-brand text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
                 مشاوره‌ی رایگان
                 <ArrowLeft className="h-4 w-4" />

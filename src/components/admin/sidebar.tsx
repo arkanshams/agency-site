@@ -68,7 +68,7 @@ export function AdminSidebar() {
               className={cn(
                 "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                 active
-                  ? "gradient-brand text-white shadow-soft"
+                  ? "gradient-brand text-primary-foreground shadow-soft"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
@@ -97,7 +97,7 @@ export function AdminSidebar() {
       {/* Mobile trigger */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 end-5 z-40 grid h-12 w-12 place-items-center rounded-full gradient-brand text-white shadow-soft-lg lg:hidden"
+        className="fixed bottom-5 end-5 z-40 grid h-12 w-12 place-items-center rounded-full gradient-brand text-primary-foreground shadow-soft-lg lg:hidden"
         aria-label="منوی مدیریت"
       >
         <Menu className="h-5 w-5" />

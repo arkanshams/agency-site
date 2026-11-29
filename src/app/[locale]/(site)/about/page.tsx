@@ -9,7 +9,7 @@ import {
   Lightbulb,
   ShieldCheck,
 } from "lucide-react";
-import { getStats } from "@/lib/settings";
+import { getStats, getContentMode } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
 import { toFaDigits } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
@@ -24,7 +24,7 @@ import { personSchema, breadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   title: "درباره من — همکار فنی کسب‌وکار شما",
   description:
-    "آرین رضایی، مهندس نرم‌افزار با تمرکز بر حل مسائل واقعی کسب‌وکار. آشنایی با مأموریت، ارزش‌ها و روش کاری من.",
+    "ارکان شمس، مهندس نرم‌افزار با تمرکز بر حل مسائل واقعی کسب‌وکار. آشنایی با مأموریت، ارزش‌ها و روش کاری من.",
   path: "/about",
 });
 
@@ -65,17 +65,17 @@ const timeline = [
   {
     year: "۱۴۰۰",
     title: "توسعه‌ی تخصص در اتوماسیون و ربات",
-    description: "ساخت ده‌ها ربات، سیستم اتوماسیون و ابزار اختصاصی برای کسب‌وکارها.",
+    description: "ساخت ربات، سیستم اتوماسیون و ابزار اختصاصی برای کسب‌وکارها.",
   },
   {
     year: "۱۴۰۳",
-    title: "همکاری با برندهای بزرگ‌تر",
-    description: "اجرای پروژه‌های پیچیده‌تر و همکاری بلندمدت با کسب‌وکارهای در حال رشد.",
+    title: "همکاری‌های بلندمدت",
+    description: "اجرای پروژه‌های پیچیده‌تر و همکاری مستمر با کسب‌وکارهای در حال رشد.",
   },
 ];
 
 export default async function AboutPage() {
-  const stats = await getStats();
+  const [stats, content] = await Promise.all([getStats(), getContentMode()]);
   const statItems = [
     { value: stats.projects, suffix: "+", label: "پروژه‌ی تحویل‌شده" },
     { value: stats.clients, suffix: "+", label: "مشتری راضی" },
@@ -89,7 +89,7 @@ export default async function AboutPage() {
       <PageHeader
         eyebrow="درباره من"
         title="یک همکار فنی، نه‌فقط یک برنامه‌نویس"
-        description={`سلام، من ${siteConfig.name} هستم. کارم این است که مشکلات کسب‌وکارها را با نرم‌افزار حل کنم و به رشدشان کمک کنم.`}
+        description={`سلام، من ${siteConfig.brand} هستم. کارم این است که مشکلات کسب‌وکارها را با نرم‌افزار حل کنم و به رشدشان کمک کنم.`}
         breadcrumbs={[{ name: "درباره من", href: "/about" }]}
       />
 
@@ -119,7 +119,7 @@ export default async function AboutPage() {
             </div>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-full gradient-brand px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="mt-8 inline-flex items-center gap-2 rounded-full gradient-brand px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
               بیایید صحبت کنیم
               <ArrowLeft className="h-4 w-4" />
@@ -201,13 +201,21 @@ export default async function AboutPage() {
 
       {/* Timeline */}
       <Section className="bg-surface">
-        <SectionHeading eyebrow="مسیر من" title="نگاهی به مسیر حرفه‌ای" />
+        <SectionHeading
+          eyebrow="مسیر من"
+          title="نگاهی به مسیر حرفه‌ای"
+          description={
+            content.placeholder
+              ? "سال‌ها و رویدادهای زیر نمونه هستند و با سوابق واقعی جایگزین می‌شوند."
+              : undefined
+          }
+        />
         <div className="mx-auto mt-14 max-w-3xl">
           <div className="relative border-s-2 border-border ps-8">
             {timeline.map((item, i) => (
               <Reveal key={item.year} delay={i}>
                 <div className="relative mb-10 last:mb-0">
-                  <span className="absolute -start-[2.6rem] grid h-8 w-8 place-items-center rounded-full gradient-brand text-xs font-bold text-white">
+                  <span className="absolute -start-[2.6rem] grid h-8 w-8 place-items-center rounded-full gradient-brand text-xs font-bold text-primary-foreground">
                     <Heart className="h-3.5 w-3.5" />
                   </span>
                   <div className="text-sm font-bold text-primary">{item.year}</div>

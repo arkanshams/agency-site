@@ -70,7 +70,7 @@ export default async function MessageDetailPage({
           <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6">
             <a
               href={`mailto:${message.email}`}
-              className="inline-flex h-11 items-center gap-2 rounded-xl gradient-brand px-5 text-sm font-semibold text-white"
+              className="inline-flex h-11 items-center gap-2 rounded-xl gradient-brand px-5 text-sm font-semibold text-primary-foreground"
             >
               <Send className="h-4 w-4" />
               پاسخ با ایمیل

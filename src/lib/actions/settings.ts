@@ -54,6 +54,10 @@ export async function updateSettings(formData: FormData) {
     hours: str("contact_hours"),
   });
 
+  await setSetting("content", {
+    placeholder: formData.get("content_placeholder") === "on",
+  });
+
   await logActivity(s.sub, "update", "settings");
   revalidatePath("/", "layout");
 }

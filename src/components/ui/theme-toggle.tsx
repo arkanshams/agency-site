@@ -1,21 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
-export function ThemeToggle({ className }: { className?: string }) {
-  const [mounted, setMounted] = useState(false);
-  const [dark, setDark] = useState(false);
+// The source of truth is the `dark` class on <html> (set pre-hydration by
+// themeScript). Subscribe to it so every toggle instance stays in sync.
+const listeners = new Set<() => void>();
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+const getDark = () => document.documentElement.classList.contains("dark");
+// Server snapshot: unknown → render the neutral (moon) icon.
+const getServerDark = () => false;
 
-  useEffect(() => {
-    setMounted(true);
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
+export function ThemeToggle({ className }: { className?: string }) {
+  const dark = useSyncExternalStore(subscribe, getDark, getServerDark);
 
   function toggle() {
     const next = !dark;
-    setDark(next);
     document.documentElement.classList.toggle("dark", next);
+    listeners.forEach((l) => l());
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
     } catch {}
@@ -30,7 +35,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         (className ?? "")
       }
     >
-      {mounted && dark ? (
+      {dark ? (
         <Sun className="h-5 w-5" strokeWidth={1.75} />
       ) : (
         <Moon className="h-5 w-5" strokeWidth={1.75} />

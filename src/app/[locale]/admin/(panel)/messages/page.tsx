@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Archive, Mail, MailOpen, ArrowLeft } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { formatDateFa, toFaDigits, truncate, cn } from "@/lib/utils";
+import { formatDateFa, truncate, cn } from "@/lib/utils";
 import { AdminHeader, AdminCard, EmptyState } from "@/components/admin/ui";
 import { Avatar } from "@/components/ui/avatar";
 import { toggleMessageRead, toggleMessageArchive } from "@/lib/actions/messages";
@@ -48,7 +48,7 @@ export default async function MessagesPage({
             className={cn(
               "rounded-xl border px-4 py-2 text-sm font-medium transition-colors",
               filter === f.key
-                ? "gradient-brand border-transparent text-white"
+                ? "gradient-brand border-transparent text-primary-foreground"
                 : "border-border bg-card text-muted-foreground hover:text-foreground"
             )}
           >

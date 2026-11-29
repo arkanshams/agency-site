@@ -12,7 +12,7 @@ export function ServiceCard({ service }: { service: Service }) {
       {/* hover glow */}
       <div className="pointer-events-none absolute -end-16 -top-16 h-40 w-40 rounded-full bg-primary/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
 
-      <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary transition-colors group-hover:gradient-brand group-hover:text-white">
+      <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary transition-colors group-hover:gradient-brand group-hover:text-primary-foreground">
         <Icon name={service.icon} className="h-6 w-6" />
       </div>
 

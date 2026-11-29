@@ -79,7 +79,7 @@ export default async function ContactPage() {
                     rel={c.external ? "noopener noreferrer" : undefined}
                     className="group flex flex-col gap-2 rounded-2xl border border-border bg-card p-5 shadow-soft transition-all hover:-translate-y-1 hover:border-primary/30"
                   >
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary transition-colors group-hover:gradient-brand group-hover:text-white">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary transition-colors group-hover:gradient-brand group-hover:text-primary-foreground">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="text-xs text-muted-foreground">{c.label}</span>
@@ -127,7 +127,7 @@ export default async function ContactPage() {
                 }}
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                <span className="grid h-12 w-12 place-items-center rounded-full gradient-brand text-white shadow-soft">
+                <span className="grid h-12 w-12 place-items-center rounded-full gradient-brand text-primary-foreground shadow-soft">
                   <MapPin className="h-6 w-6" />
                 </span>
                 <span className="text-sm font-medium text-muted-foreground">
