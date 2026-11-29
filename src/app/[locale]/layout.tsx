@@ -21,6 +21,8 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jbmono",
   display: "swap",
+  // Only used for code blocks in blog posts; don't preload on every page.
+  preload: false,
 });
 
 export function generateStaticParams() {

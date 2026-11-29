@@ -1,35 +1,68 @@
+"use client";
+
+import { startTransition, useActionState } from "react";
 import Link from "next/link";
+import { AlertCircle, Loader2 } from "lucide-react";
 import type { Project } from "@prisma/client";
+import type { ProjectFormState } from "@/lib/actions/projects";
 import { AdminCard } from "./ui";
 import { MarkdownEditor } from "./markdown-editor";
-import { projectCategories } from "../../../prisma/data/projects";
+import { ImageField } from "./image-field";
 
 const field =
   "h-11 w-full rounded-xl border border-input bg-background px-4 text-sm outline-none transition-colors focus:border-primary";
+const area =
+  "w-full rounded-xl border border-input bg-background px-4 py-3 text-sm leading-7 outline-none transition-colors focus:border-primary";
 const label = "mb-2 block text-sm font-medium";
-const jsonArea =
-  "w-full rounded-xl border border-input bg-background px-4 py-3 font-mono text-xs leading-6 outline-none transition-colors focus:border-primary";
+const help = "mt-1.5 text-xs leading-6 text-muted-foreground";
 
-function pretty(json?: string | null) {
-  if (!json) return "";
+function parse<T>(json: string | null | undefined, fallback: T): T {
   try {
-    return JSON.stringify(JSON.parse(json), null, 2);
+    return json ? (JSON.parse(json) as T) : fallback;
   } catch {
-    return json;
+    return fallback;
   }
 }
 
 export function ProjectForm({
   action,
   project,
+  categories,
 }: {
-  action: (formData: FormData) => void | Promise<void>;
+  action: (state: ProjectFormState, formData: FormData) => Promise<ProjectFormState>;
   project?: Project;
+  categories: { key: string; label: string }[];
 }) {
-  const cats = projectCategories.filter((c) => c.key !== "all");
+  const [state, formAction, pending] = useActionState(action, {});
+
+  const features = parse<string[]>(project?.features, []).join("\n");
+  const results = parse<{ value: string; label: string }[]>(project?.results, [])
+    .map((r) => `${r.value} | ${r.label}`)
+    .join("\n");
+  const gallery = parse<string[]>(project?.gallery, []);
 
   return (
-    <form action={action} className="grid gap-6 lg:grid-cols-3">
+    <form
+      // Submit via onSubmit rather than `action`: a form `action` makes React
+      // reset every field after submitting, which would wipe the user's input
+      // whenever the server returns a validation error.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        startTransition(() => formAction(fd));
+      }}
+      className="grid gap-6 lg:grid-cols-3"
+    >
+      {state.error && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm leading-7 text-danger lg:col-span-3"
+        >
+          <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
+          {state.error}
+        </div>
+      )}
+
       <div className="space-y-6 lg:col-span-2">
         <AdminCard className="space-y-5 p-6">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -40,7 +73,7 @@ export function ProjectForm({
               <input id="title" name="title" required defaultValue={project?.title} className={field} />
             </div>
             <div>
-              <label className={label} htmlFor="slug">نامک (اسلاگ)</label>
+              <label className={label} htmlFor="slug">نامک (آدرس صفحه)</label>
               <input id="slug" name="slug" dir="ltr" placeholder="خودکار ساخته می‌شود" defaultValue={project?.slug} className={`${field} text-start`} />
             </div>
           </div>
@@ -48,33 +81,40 @@ export function ProjectForm({
             <label className={label} htmlFor="summary">
               خلاصه <span className="text-danger">*</span>
             </label>
-            <textarea id="summary" name="summary" required rows={2} defaultValue={project?.summary}
-              className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm leading-7 outline-none focus:border-primary" />
+            <textarea id="summary" name="summary" required rows={2} defaultValue={project?.summary} className={area} />
+            <p className={help}>یکی دو جمله؛ روی کارت پروژه و بالای صفحه‌ی آن نمایش داده می‌شود.</p>
           </div>
           <div>
-            <label className={label}>چالش (Markdown)</label>
+            <label className={label}>مسئله‌ی مشتری (چالش)</label>
             <MarkdownEditor name="problem" defaultValue={project?.problem ?? ""} rows={7} />
+            <p className={help}>مشتری قبل از این پروژه با چه مشکلی روبه‌رو بود؟</p>
           </div>
           <div>
-            <label className={label}>راهکار (Markdown)</label>
+            <label className={label}>راهکار</label>
             <MarkdownEditor name="solution" defaultValue={project?.solution ?? ""} rows={7} />
+            <p className={help}>چه چیزی ساختید و چطور مشکل را حل کرد؟</p>
           </div>
         </AdminCard>
 
         <AdminCard className="space-y-5 p-6">
-          <h3 className="font-bold">محتوای ساختاریافته (JSON)</h3>
+          <h3 className="font-bold">امکانات و نتایج</h3>
           <div>
-            <label className={label} htmlFor="features">امکانات — آرایه‌ی متن</label>
-            <textarea id="features" name="features" rows={4} dir="ltr" placeholder='["امکان اول","امکان دوم"]' defaultValue={pretty(project?.features)} className={jsonArea} />
+            <label className={label} htmlFor="features">امکانات پیاده‌سازی‌شده</label>
+            <textarea id="features" name="features" rows={5} defaultValue={features} className={area}
+              placeholder={"پنل مدیریت سفارش‌ها\nاتصال به درگاه پرداخت\nگزارش فروش روزانه"} />
+            <p className={help}>هر امکان را در یک خط بنویسید.</p>
           </div>
           <div>
-            <label className={label} htmlFor="results">نتایج — [{"{ value, label }"}]</label>
-            <textarea id="results" name="results" rows={4} dir="ltr" placeholder='[{"value":"۲x","label":"افزایش فروش"}]' defaultValue={pretty(project?.results)} className={jsonArea} />
+            <label className={label} htmlFor="results">نتایج برای کسب‌وکار</label>
+            <textarea id="results" name="results" rows={4} defaultValue={results} className={area}
+              placeholder={"۲ برابر | افزایش فروش آنلاین\n٪۴۰ | کاهش تماس‌های تلفنی"} />
+            <p className={help}>هر نتیجه در یک خط، به شکل «مقدار | توضیح». فقط نتایج واقعی و قابل‌دفاع را بنویسید.</p>
           </div>
-          <div>
-            <label className={label} htmlFor="gallery">گالری — آرایه‌ی کلید گرادیان</label>
-            <textarea id="gallery" name="gallery" rows={3} dir="ltr" placeholder='["img-1","img-2"]' defaultValue={pretty(project?.gallery)} className={jsonArea} />
-          </div>
+        </AdminCard>
+
+        <AdminCard className="space-y-4 p-6">
+          <h3 className="font-bold">گالری تصاویر</h3>
+          <ImageField name="gallery" multiple defaultValue={gallery} hint="اسکرین‌شات‌های پروژه — هر کدام حداکثر ۵ مگابایت" />
         </AdminCard>
       </div>
 
@@ -92,27 +132,34 @@ export function ProjectForm({
           <div>
             <label className={label} htmlFor="category">دسته‌بندی</label>
             <select id="category" name="category" defaultValue={project?.category ?? "web"} className={field}>
-              {cats.map((c) => (
+              {categories.map((c) => (
                 <option key={c.key} value={c.key}>{c.label}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className={label} htmlFor="order">ترتیب</label>
+            <label className={label} htmlFor="order">ترتیب نمایش</label>
             <input id="order" name="order" type="number" defaultValue={project?.order ?? 0} className={field} />
           </div>
-          <div>
-            <label className={label} htmlFor="cover">کلید کاور (اختیاری)</label>
-            <input id="cover" name="cover" dir="ltr" defaultValue={project?.cover ?? ""} className={`${field} text-start`} />
-          </div>
           <div className="flex gap-3 border-t border-border pt-4">
-            <button type="submit" className="inline-flex h-11 flex-1 items-center justify-center rounded-xl gradient-brand px-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
-              ذخیره
+            <button
+              type="submit"
+              disabled={pending}
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl gradient-brand px-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-70"
+            >
+              {pending && <Loader2 className="h-4 w-4 animate-spin" />}
+              {pending ? "در حال ذخیره…" : "ذخیره"}
             </button>
             <Link href="/admin/projects" className="inline-flex h-11 items-center rounded-xl border border-border px-4 text-sm font-medium transition-colors hover:bg-muted">
               انصراف
             </Link>
           </div>
+        </AdminCard>
+
+        <AdminCard className="space-y-3 p-6">
+          <h3 className="font-bold">تصویر کاور</h3>
+          <ImageField name="cover" defaultValue={project?.cover} hint="تصویر اصلی کارت پروژه — نسبت ۱۶ به ۱۰ بهترین نتیجه را دارد" />
+          <p className={help}>اگر تصویری نگذارید، یک طرح گرافیکی متناسب با دسته‌بندی نمایش داده می‌شود.</p>
         </AdminCard>
 
         <AdminCard className="space-y-4 p-6">
@@ -126,9 +173,9 @@ export function ProjectForm({
             <input id="clientCompany" name="clientCompany" defaultValue={project?.clientCompany ?? ""} className={field} />
           </div>
           <div>
-            <label className={label} htmlFor="clientQuote">نقل‌قول مشتری</label>
-            <textarea id="clientQuote" name="clientQuote" rows={3} defaultValue={project?.clientQuote ?? ""}
-              className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm leading-7 outline-none focus:border-primary" />
+            <label className={label} htmlFor="clientQuote">نظر مشتری</label>
+            <textarea id="clientQuote" name="clientQuote" rows={3} defaultValue={project?.clientQuote ?? ""} className={area} />
+            <p className={help}>فقط با اجازه‌ی مشتری منتشر کنید.</p>
           </div>
         </AdminCard>
       </div>

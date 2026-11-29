@@ -24,100 +24,132 @@ async function uniqueSlug(base: string, excludeId?: string): Promise<string> {
   }
 }
 
-function safeJson(value: string, fallback: string): string {
+export type ProjectFormState = { error?: string };
+
+/** Parse a JSON string array, or fall back to one item per non-empty line. */
+function parseLines(raw: string): string[] {
+  const text = raw.trim();
+  if (!text) return [];
+  if (text.startsWith("[")) {
+    try {
+      const v = JSON.parse(text);
+      if (Array.isArray(v)) return v.map((x) => String(x).trim()).filter(Boolean);
+    } catch {
+      /* not JSON — treat as lines */
+    }
+  }
+  return text.split(/\r?\n/).map((l) => l.replace(/^[-•*]\s*/, "").trim()).filter(Boolean);
+}
+
+/**
+ * Results: one per line as "value | label" (e.g. "۲x | افزایش فروش").
+ * A legacy JSON array of {value,label} is still accepted.
+ */
+function parseResults(raw: string): { items: { value: string; label: string }[]; bad: string[] } {
+  const text = raw.trim();
+  if (!text) return { items: [], bad: [] };
+  if (text.startsWith("[")) {
+    try {
+      const v = JSON.parse(text);
+      if (Array.isArray(v)) {
+        return {
+          items: v
+            .map((r) => ({ value: String(r?.value ?? "").trim(), label: String(r?.label ?? "").trim() }))
+            .filter((r) => r.value && r.label),
+          bad: [],
+        };
+      }
+    } catch {
+      /* fall through to lines */
+    }
+  }
+  const items: { value: string; label: string }[] = [];
+  const bad: string[] = [];
+  for (const line of text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+    const [value, ...rest] = line.split("|");
+    const label = rest.join("|").trim();
+    if (value.trim() && label) items.push({ value: value.trim(), label });
+    else bad.push(line);
+  }
+  return { items, bad };
+}
+
+function parseGallery(raw: string): string[] {
   try {
-    JSON.parse(value);
-    return value;
+    const v = JSON.parse(raw || "[]");
+    return Array.isArray(v) ? v.map(String).filter(Boolean) : [];
   } catch {
-    return fallback;
+    return [];
   }
 }
 
-function readForm(formData: FormData) {
-  return {
-    title: String(formData.get("title") || "").trim(),
-    slugInput: String(formData.get("slug") || "").trim(),
-    category: String(formData.get("category") || "web").trim(),
-    summary: String(formData.get("summary") || "").trim(),
-    cover: String(formData.get("cover") || "").trim() || null,
-    problem: String(formData.get("problem") || "").trim(),
-    solution: String(formData.get("solution") || "").trim(),
-    features: String(formData.get("features") || "[]"),
-    results: String(formData.get("results") || "[]"),
-    gallery: String(formData.get("gallery") || "[]"),
-    clientName: String(formData.get("clientName") || "").trim() || null,
-    clientCompany: String(formData.get("clientCompany") || "").trim() || null,
-    clientQuote: String(formData.get("clientQuote") || "").trim() || null,
+/**
+ * Create (id = null) or update a project. Bound per page and used with
+ * useActionState, so validation problems come back as a visible message
+ * instead of the form silently doing nothing.
+ */
+export async function saveProject(
+  id: string | null,
+  _prev: ProjectFormState,
+  formData: FormData
+): Promise<ProjectFormState> {
+  const s = await getSession();
+  if (!s) return { error: "نشست شما منقضی شده است. دوباره وارد شوید." };
+
+  const str = (k: string) => String(formData.get(k) || "").trim();
+  const title = str("title");
+  const summary = str("summary");
+  if (!title) return { error: "عنوان پروژه را وارد کنید." };
+  if (!summary) return { error: "خلاصه‌ی پروژه را وارد کنید." };
+
+  const results = parseResults(String(formData.get("results") || ""));
+  if (results.bad.length) {
+    return {
+      error: `این سطر(ها) در «نتایج» قالب درستی ندارند: «${results.bad[0]}». هر سطر باید به شکل «مقدار | توضیح» باشد.`,
+    };
+  }
+
+  const current = id ? await prisma.project.findUnique({ where: { id } }) : null;
+  if (id && !current) return { error: "این پروژه پیدا نشد؛ ممکن است حذف شده باشد." };
+
+  const slug = await uniqueSlug(str("slug") || title, id ?? undefined);
+  const data = {
+    slug,
+    title,
+    category: str("category") || "web",
+    summary,
+    cover: str("cover") || null,
+    problem: str("problem"),
+    solution: str("solution"),
+    features: JSON.stringify(parseLines(String(formData.get("features") || ""))),
+    results: JSON.stringify(results.items),
+    gallery: JSON.stringify(parseGallery(String(formData.get("gallery") || "[]"))),
+    clientName: str("clientName") || null,
+    clientCompany: str("clientCompany") || null,
+    clientQuote: str("clientQuote") || null,
     order: Number(formData.get("order")) || 0,
     featured: formData.get("featured") === "on",
     published: formData.get("published") === "on",
   };
-}
 
-export async function createProject(formData: FormData) {
-  const s = await ensureAuth();
-  const d = readForm(formData);
-  if (!d.title || !d.summary) return;
-  const slug = await uniqueSlug(d.slugInput || d.title);
+  try {
+    if (id) {
+      await prisma.project.update({ where: { id }, data });
+      await logActivity(s.sub, "update", "project", id);
+    } else {
+      const created = await prisma.project.create({ data });
+      await logActivity(s.sub, "create", "project", created.id);
+    }
+  } catch (e) {
+    console.error("saveProject failed", e);
+    return { error: "ذخیره‌ی پروژه با خطا مواجه شد. دوباره تلاش کنید." };
+  }
 
-  const created = await prisma.project.create({
-    data: {
-      slug,
-      title: d.title,
-      category: d.category,
-      summary: d.summary,
-      cover: d.cover,
-      problem: d.problem,
-      solution: d.solution,
-      features: safeJson(d.features, "[]"),
-      results: safeJson(d.results, "[]"),
-      gallery: safeJson(d.gallery, "[]"),
-      clientName: d.clientName,
-      clientCompany: d.clientCompany,
-      clientQuote: d.clientQuote,
-      order: d.order,
-      featured: d.featured,
-      published: d.published,
-    },
-  });
-  await logActivity(s.sub, "create", "project", created.id);
   revalidatePath("/admin/projects");
   revalidatePath("/portfolio");
-  redirect("/admin/projects");
-}
-
-export async function updateProject(id: string, formData: FormData) {
-  const s = await ensureAuth();
-  const d = readForm(formData);
-  const current = await prisma.project.findUnique({ where: { id } });
-  if (!current) return;
-  const slug = await uniqueSlug(d.slugInput || d.title, id);
-
-  await prisma.project.update({
-    where: { id },
-    data: {
-      slug,
-      title: d.title,
-      category: d.category,
-      summary: d.summary,
-      cover: d.cover,
-      problem: d.problem,
-      solution: d.solution,
-      features: safeJson(d.features, current.features),
-      results: safeJson(d.results, current.results),
-      gallery: safeJson(d.gallery, current.gallery),
-      clientName: d.clientName,
-      clientCompany: d.clientCompany,
-      clientQuote: d.clientQuote,
-      order: d.order,
-      featured: d.featured,
-      published: d.published,
-    },
-  });
-  await logActivity(s.sub, "update", "project", id);
-  revalidatePath("/admin/projects");
   revalidatePath(`/portfolio/${slug}`);
-  revalidatePath("/portfolio");
+  if (current && current.slug !== slug) revalidatePath(`/portfolio/${current.slug}`);
+  revalidatePath("/");
   redirect("/admin/projects");
 }
 

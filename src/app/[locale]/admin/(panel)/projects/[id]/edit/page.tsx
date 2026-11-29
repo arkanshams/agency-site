@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { AdminHeader } from "@/components/admin/ui";
 import { ProjectForm } from "@/components/admin/project-form";
-import { updateProject } from "@/lib/actions/projects";
+import { saveProject } from "@/lib/actions/projects";
+import { projectCategories } from "../../../../../../../../prisma/data/projects";
 
 export default async function EditProjectPage({
   params,
@@ -16,7 +17,11 @@ export default async function EditProjectPage({
   return (
     <>
       <AdminHeader title="ویرایش نمونه‌کار" description={project.title} />
-      <ProjectForm action={updateProject.bind(null, id)} project={project} />
+      <ProjectForm
+        action={saveProject.bind(null, id)}
+        project={project}
+        categories={projectCategories.filter((c) => c.key !== "all")}
+      />
     </>
   );
 }
