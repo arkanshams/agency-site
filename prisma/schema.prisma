@@ -63,6 +63,7 @@ model Project {
   category      String  @default("web")
   summary       String
   cover         String?
+  description   String  @default("") // markdown — full project overview
   problem       String // markdown
   solution      String // markdown
   features      String  @default("[]") // JSON: string[]

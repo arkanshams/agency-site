@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidatePublicSite } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -33,6 +34,7 @@ export async function createTestimonial(formData: FormData) {
   const created = await prisma.testimonial.create({ data });
   await logActivity(s.sub, "create", "testimonial", created.id);
   revalidatePath("/admin/testimonials");
+  revalidatePublicSite();
   redirect("/admin/testimonials");
 }
 
@@ -42,6 +44,7 @@ export async function updateTestimonial(id: string, formData: FormData) {
   await prisma.testimonial.update({ where: { id }, data });
   await logActivity(s.sub, "update", "testimonial", id);
   revalidatePath("/admin/testimonials");
+  revalidatePublicSite();
   redirect("/admin/testimonials");
 }
 
@@ -50,6 +53,7 @@ export async function deleteTestimonial(id: string) {
   await prisma.testimonial.delete({ where: { id } });
   await logActivity(s.sub, "delete", "testimonial", id);
   revalidatePath("/admin/testimonials");
+  revalidatePublicSite();
 }
 
 export async function toggleTestimonialFeatured(id: string) {
@@ -61,6 +65,7 @@ export async function toggleTestimonialFeatured(id: string) {
     data: { featured: !t.featured },
   });
   revalidatePath("/admin/testimonials");
+  revalidatePublicSite();
 }
 
 export async function toggleTestimonialHidden(id: string) {
@@ -72,4 +77,5 @@ export async function toggleTestimonialHidden(id: string) {
     data: { hidden: !t.hidden },
   });
   revalidatePath("/admin/testimonials");
+  revalidatePublicSite();
 }

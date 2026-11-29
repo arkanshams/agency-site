@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidatePublicSite } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -27,7 +28,7 @@ export async function createFaq(formData: FormData) {
   });
   await logActivity(s.sub, "create", "faq");
   revalidatePath("/admin/faqs");
-  revalidatePath("/");
+  revalidatePublicSite();
 }
 
 export async function updateFaq(id: string, formData: FormData) {
@@ -44,7 +45,7 @@ export async function updateFaq(id: string, formData: FormData) {
   });
   await logActivity(s.sub, "update", "faq", id);
   revalidatePath("/admin/faqs");
-  revalidatePath("/");
+  revalidatePublicSite();
   redirect("/admin/faqs");
 }
 
@@ -53,5 +54,5 @@ export async function deleteFaq(id: string) {
   await prisma.faq.delete({ where: { id } });
   await logActivity(s.sub, "delete", "faq", id);
   revalidatePath("/admin/faqs");
-  revalidatePath("/");
+  revalidatePublicSite();
 }

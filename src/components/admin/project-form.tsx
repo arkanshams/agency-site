@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AlertCircle, Loader2 } from "lucide-react";
 import type { Project } from "@prisma/client";
@@ -15,6 +15,8 @@ const area =
   "w-full rounded-xl border border-input bg-background px-4 py-3 text-sm leading-7 outline-none transition-colors focus:border-primary";
 const label = "mb-2 block text-sm font-medium";
 const help = "mt-1.5 text-xs leading-6 text-muted-foreground";
+
+const noopSubscribe = () => () => {};
 
 function parse<T>(json: string | null | undefined, fallback: T): T {
   try {
@@ -34,6 +36,9 @@ export function ProjectForm({
   categories: { key: string; label: string }[];
 }) {
   const [state, formAction, pending] = useActionState(action, {});
+  // False during SSR and until hydration finishes. Saving before then would
+  // fall back to a native GET submit (nothing saved, fields put in the URL).
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   const features = parse<string[]>(project?.features, []).join("\n");
   const results = parse<{ value: string; label: string }[]>(project?.results, [])
@@ -43,6 +48,7 @@ export function ProjectForm({
 
   return (
     <form
+      method="post"
       // Submit via onSubmit rather than `action`: a form `action` makes React
       // reset every field after submitting, which would wipe the user's input
       // whenever the server returns a validation error.
@@ -83,6 +89,14 @@ export function ProjectForm({
             </label>
             <textarea id="summary" name="summary" required rows={2} defaultValue={project?.summary} className={area} />
             <p className={help}>یکی دو جمله؛ روی کارت پروژه و بالای صفحه‌ی آن نمایش داده می‌شود.</p>
+          </div>
+          <div>
+            <label className={label}>توضیحات پروژه</label>
+            <MarkdownEditor name="description" defaultValue={project?.description ?? ""} rows={10} />
+            <p className={help}>
+              شرح کامل پروژه: مشتری کیست، پروژه چه کاری انجام می‌دهد، بخش‌ها و جزئیات آن. می‌توانید از تیتر،
+              فهرست و لینک استفاده کنید. در صفحه‌ی پروژه زیر تصویر کاور نمایش داده می‌شود.
+            </p>
           </div>
           <div>
             <label className={label}>مسئله‌ی مشتری (چالش)</label>
@@ -144,11 +158,11 @@ export function ProjectForm({
           <div className="flex gap-3 border-t border-border pt-4">
             <button
               type="submit"
-              disabled={pending}
+              disabled={pending || !hydrated}
               className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl gradient-brand px-4 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-70"
             >
               {pending && <Loader2 className="h-4 w-4 animate-spin" />}
-              {pending ? "در حال ذخیره…" : "ذخیره"}
+              {!hydrated ? "در حال آماده‌سازی…" : pending ? "در حال ذخیره…" : "ذخیره"}
             </button>
             <Link href="/admin/projects" className="inline-flex h-11 items-center rounded-xl border border-border px-4 text-sm font-medium transition-colors hover:bg-muted">
               انصراف

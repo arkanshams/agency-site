@@ -88,6 +88,16 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
+      {/* Project overview */}
+      {project.description.trim() && (
+        <Section className="!pb-0 !pt-12 md:!pt-16">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="mb-5 font-sans text-2xl font-bold">درباره‌ی پروژه</h2>
+            <Markdown content={project.description} />
+          </div>
+        </Section>
+      )}
+
       {/* Results */}
       {project.resultsList.length > 0 && (
         <Section className="!py-14">

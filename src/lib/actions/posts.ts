@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidatePublicSite } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -66,7 +67,7 @@ export async function createPost(formData: FormData) {
   });
   await logActivity(s.sub, "create", "post", created.id);
   revalidatePath("/admin/posts");
-  revalidatePath("/blog");
+  revalidatePublicSite();
   redirect("/admin/posts");
 }
 
@@ -97,7 +98,7 @@ export async function updatePost(id: string, formData: FormData) {
   });
   await logActivity(s.sub, "update", "post", id);
   revalidatePath("/admin/posts");
-  revalidatePath(`/blog/${slug}`);
+  revalidatePublicSite();
   redirect("/admin/posts");
 }
 
@@ -106,7 +107,7 @@ export async function deletePost(id: string) {
   await prisma.post.delete({ where: { id } });
   await logActivity(s.sub, "delete", "post", id);
   revalidatePath("/admin/posts");
-  revalidatePath("/blog");
+  revalidatePublicSite();
 }
 
 export async function togglePostPublish(id: string) {
@@ -121,5 +122,5 @@ export async function togglePostPublish(id: string) {
     },
   });
   revalidatePath("/admin/posts");
-  revalidatePath("/blog");
+  revalidatePublicSite();
 }

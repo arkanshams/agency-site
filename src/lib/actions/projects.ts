@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidatePublicSite } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -119,6 +120,7 @@ export async function saveProject(
     category: str("category") || "web",
     summary,
     cover: str("cover") || null,
+    description: str("description"),
     problem: str("problem"),
     solution: str("solution"),
     features: JSON.stringify(parseLines(String(formData.get("features") || ""))),
@@ -146,10 +148,7 @@ export async function saveProject(
   }
 
   revalidatePath("/admin/projects");
-  revalidatePath("/portfolio");
-  revalidatePath(`/portfolio/${slug}`);
-  if (current && current.slug !== slug) revalidatePath(`/portfolio/${current.slug}`);
-  revalidatePath("/");
+  revalidatePublicSite();
   redirect("/admin/projects");
 }
 
@@ -159,7 +158,7 @@ export async function toggleProjectFeatured(id: string) {
   if (!p) return;
   await prisma.project.update({ where: { id }, data: { featured: !p.featured } });
   revalidatePath("/admin/projects");
-  revalidatePath("/portfolio");
+  revalidatePublicSite();
 }
 
 export async function toggleProjectPublished(id: string) {
@@ -168,7 +167,7 @@ export async function toggleProjectPublished(id: string) {
   if (!p) return;
   await prisma.project.update({ where: { id }, data: { published: !p.published } });
   revalidatePath("/admin/projects");
-  revalidatePath("/portfolio");
+  revalidatePublicSite();
 }
 
 export async function deleteProject(id: string) {
@@ -176,5 +175,5 @@ export async function deleteProject(id: string) {
   await prisma.project.delete({ where: { id } });
   await logActivity(s.sub, "delete", "project", id);
   revalidatePath("/admin/projects");
-  revalidatePath("/portfolio");
+  revalidatePublicSite();
 }

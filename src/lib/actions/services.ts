@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { revalidatePublicSite } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
@@ -52,8 +53,7 @@ export async function updateService(id: string, formData: FormData) {
   });
   await logActivity(s.sub, "update", "service", id);
   revalidatePath("/admin/services");
-  revalidatePath(`/services/${current.slug}`);
-  revalidatePath("/services");
+  revalidatePublicSite();
   redirect("/admin/services");
 }
 
@@ -66,7 +66,7 @@ export async function toggleServiceFeatured(id: string) {
     data: { featured: !svc.featured },
   });
   revalidatePath("/admin/services");
-  revalidatePath("/");
+  revalidatePublicSite();
 }
 
 export async function toggleServicePublished(id: string) {
@@ -78,5 +78,5 @@ export async function toggleServicePublished(id: string) {
     data: { published: !svc.published },
   });
   revalidatePath("/admin/services");
-  revalidatePath("/services");
+  revalidatePublicSite();
 }

@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePublicSite } from "@/lib/revalidate";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 import { logActivity } from "./log";
@@ -59,5 +59,5 @@ export async function updateSettings(formData: FormData) {
   });
 
   await logActivity(s.sub, "update", "settings");
-  revalidatePath("/", "layout");
+  revalidatePublicSite();
 }
