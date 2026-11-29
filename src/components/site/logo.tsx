@@ -16,7 +16,7 @@ export function Logo({
       aria-label={siteConfig.brand}
     >
       <span className="relative grid h-9 w-9 place-items-center rounded-xl gradient-brand text-primary-foreground shadow-soft transition-transform duration-300 group-hover:scale-105">
-        <span className="text-lg font-black leading-none">آ</span>
+        <span className="font-display text-xl leading-none">{siteConfig.brand.trim().charAt(0)}</span>
       </span>
       {showText && (
         <span className="text-lg font-extrabold tracking-tight">

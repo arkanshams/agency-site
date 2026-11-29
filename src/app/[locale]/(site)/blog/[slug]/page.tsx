@@ -8,7 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { absoluteUrl, formatDateFa, toFaDigits } from "@/lib/utils";
 import { extractToc } from "@/lib/toc";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { GradientCover } from "@/components/ui/gradient-cover";
+import { ArticleCover } from "@/components/ui/project-cover";
 import { Avatar } from "@/components/ui/avatar";
 import { Markdown } from "@/components/site/markdown";
 import { TableOfContents } from "@/components/site/toc";
@@ -126,9 +126,13 @@ export default async function PostPage({
         </div>
 
         <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl border border-border shadow-soft-lg">
-          <GradientCover
-            seed={post.cover || post.slug}
-            className="aspect-[21/9] w-full"
+          <ArticleCover
+            seed={post.slug}
+            categorySlug={post.category?.slug}
+            cover={post.cover}
+            alt={post.title}
+            priority
+            className="aspect-[16/9] w-full sm:aspect-[21/9]"
           />
         </div>
       </section>

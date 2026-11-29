@@ -9,11 +9,12 @@ export function SampleNotice() {
   return (
     <div
       role="note"
-      className="border-b border-rule-strong bg-primary-soft text-xs text-foreground/80"
+      className="border-b border-rule-strong bg-primary-soft text-[11px] text-foreground/80 sm:text-xs"
     >
-      <div className="container-page flex items-center justify-center gap-2 py-2 text-center">
+      <div className="container-page flex items-center justify-center gap-2 py-1.5 text-center sm:py-2">
         <Info className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
-        <span>
+        <span className="sm:hidden">نسخه‌ی پیش‌نمایش — آمار و نمونه‌کارها فعلاً نمونه هستند.</span>
+        <span className="hidden sm:inline">
           نسخه‌ی پیش‌نمایش: آمار، نظرات مشتریان و نمونه‌کارهای این سایت فعلاً نمونه هستند و به‌زودی با اطلاعات واقعی جایگزین می‌شوند.
         </span>
       </div>

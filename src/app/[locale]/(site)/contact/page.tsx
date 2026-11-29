@@ -30,6 +30,7 @@ export default async function ContactPage() {
       label: "تلفن",
       value: contact.phoneDisplay,
       href: `tel:${contact.phone}`,
+      ltr: true,
     },
     {
       icon: Send,
@@ -83,11 +84,8 @@ export default async function ContactPage() {
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="text-xs text-muted-foreground">{c.label}</span>
-                    <span
-                      className={`text-sm font-semibold ${c.ltr ? "text-start" : ""}`}
-                      dir={c.ltr ? "ltr" : undefined}
-                    >
-                      {c.value}
+                    <span className="text-sm font-semibold">
+                      {c.ltr ? <bdi dir="ltr">{c.value}</bdi> : c.value}
                     </span>
                   </a>
                 );

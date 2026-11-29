@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { Clock, ArrowLeft } from "lucide-react";
-import { GradientCover } from "@/components/ui/gradient-cover";
+import { ArticleCover } from "@/components/ui/project-cover";
 import { formatDateFa, toFaDigits } from "@/lib/utils";
 import type { Post, Category } from "@prisma/client";
 
@@ -13,12 +13,15 @@ export function PostCard({ post }: { post: PostWithCategory }) {
         href={`/blog/${post.slug}`}
         className="relative block aspect-[16/9] overflow-hidden"
       >
-        <GradientCover
-          seed={post.cover || post.slug}
-          className="h-full w-full transition-transform duration-500 group-hover:scale-105"
+        <ArticleCover
+          seed={post.slug}
+          categorySlug={post.category?.slug}
+          cover={post.cover}
+          alt={post.title}
+          className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
         />
         {post.category && (
-          <span className="absolute end-4 top-4 rounded-full bg-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+          <span className="absolute start-4 top-4 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-xs font-medium text-white backdrop-blur">
             {post.category.name}
           </span>
         )}

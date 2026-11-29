@@ -32,7 +32,7 @@ export default async function PortfolioPage({
       <JsonLd data={breadcrumbSchema([{ name: "نمونه‌کارها", url: "/portfolio" }])} />
       <PageHeader
         eyebrow="نمونه‌کارها"
-        title="مطالعات موردی از پروژه‌های واقعی"
+        title="از مسئله‌ی کسب‌وکار تا راهکار نرم‌افزاری"
         description="هر پروژه یک داستان است: مشکل کسب‌وکار، راهکاری که ساختم و نتیجه‌ای که به‌دست آمد."
         breadcrumbs={[{ name: "نمونه‌کارها", href: "/portfolio" }]}
       />

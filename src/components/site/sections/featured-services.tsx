@@ -21,7 +21,7 @@ export async function FeaturedServices() {
         description={t("description")}
       />
 
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {services.map((service, i) => (
           <Reveal key={service.id} delay={i % 3}>
             <ServiceCard service={service} />

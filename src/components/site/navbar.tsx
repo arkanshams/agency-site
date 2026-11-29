@@ -22,7 +22,6 @@ export function Navbar() {
     { title: t("portfolio"), href: "/portfolio" },
     { title: t("blog"), href: "/blog" },
     { title: t("about"), href: "/about" },
-    { title: t("testimonials"), href: "/testimonials" },
     { title: t("contact"), href: "/contact" },
   ];
 
@@ -48,7 +47,9 @@ export function Navbar() {
     <header
       className={cn(
         "sticky top-0 z-50 transition-all duration-300",
-        scrolled ? "glass border-b border-border/60" : "bg-transparent"
+        scrolled
+          ? "border-b border-border/70 bg-background/90 shadow-soft backdrop-blur-xl"
+          : "bg-transparent"
       )}
     >
       <nav className="container-page flex h-16 items-center justify-between gap-4 md:h-18">
@@ -91,7 +92,7 @@ export function Navbar() {
           <button
             onClick={() => setOpen((v) => !v)}
             className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card lg:hidden"
-            aria-label="menu"
+            aria-label={open ? "بستن منو" : "باز کردن منو"}
             aria-expanded={open}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -106,7 +107,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-border glass lg:hidden"
+            className="overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl lg:hidden"
           >
             <ul className="container-page flex flex-col gap-1 py-4">
               {nav.map((item) => (

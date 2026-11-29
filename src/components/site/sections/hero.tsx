@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { getHero, getStats, getContentMode } from "@/lib/settings";
 import { toFaDigits } from "@/lib/utils";
 import { Counter } from "@/components/ui/counter";
+import { siteConfig } from "@/config/site";
 
 /**
  * Homepage hero: business-first headline on the start side, and the signature
@@ -51,21 +52,37 @@ export async function Hero() {
       <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Copy */}
         <div className="lg:col-span-7">
-          <div className="mb-6 inline-flex animate-fade-up items-center gap-2 rounded-full border border-border glass px-4 py-2 text-sm">
-            <span className="relative flex h-2 w-2" aria-hidden>
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75 motion-reduce:hidden" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+          {/* Who you'll be working with — a person, not an anonymous agency. */}
+          <div className="mb-7 flex animate-fade-up flex-wrap items-center gap-x-4 gap-y-3">
+            <div className="flex items-center gap-3">
+              <span
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full gradient-brand font-display text-xl text-primary-foreground shadow-soft ring-4 ring-primary/15"
+                aria-hidden
+              >
+                {siteConfig.brand.trim().charAt(0)}
+              </span>
+              <div className="leading-tight">
+                <div className="text-sm font-bold">{siteConfig.brand}</div>
+                <div className="mt-1 text-xs text-muted-foreground">{siteConfig.role}</div>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-medium text-success">
+              <span className="relative flex h-2 w-2" aria-hidden>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75 motion-reduce:hidden" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+              </span>
+              {hero.badge}
             </span>
-            {hero.badge}
           </div>
 
-          <h1 className="animate-fade-up text-balance text-4xl [animation-delay:0.05s] sm:text-5xl lg:text-6xl">
+          {/* No entrance animation on the LCP heading: it paints immediately. */}
+          <h1 className="text-balance text-[2.5rem] leading-[1.35] sm:text-5xl sm:leading-[1.4] lg:text-6xl">
             {pre}
             {hero.highlight && <span className="gradient-text">{hero.highlight}</span>}
             {post}
           </h1>
 
-          <p className="mt-6 max-w-2xl animate-fade-up text-lg leading-9 text-muted-foreground [animation-delay:0.1s]">
+          <p className="mt-5 max-w-2xl animate-fade-up text-base leading-8 text-muted-foreground [animation-delay:0.1s] sm:text-lg sm:leading-9">
             {hero.subtitle}
           </p>
 
@@ -78,7 +95,7 @@ export async function Hero() {
             ))}
           </ul>
 
-          <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:0.15s] sm:flex-row">
+          <div className="mt-8 flex animate-fade-up flex-col gap-3 [animation-delay:0.15s] sm:flex-row">
             <Link
               href={hero.primaryCta.href || "/contact"}
               className="btn-shine inline-flex h-13 items-center justify-center gap-2 rounded-full gradient-brand px-8 text-base font-bold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-glow"

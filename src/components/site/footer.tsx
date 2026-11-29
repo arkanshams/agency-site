@@ -19,7 +19,7 @@ export async function Footer() {
   const colTitles = [t("colServices"), t("colCompany"), t("colResources")];
 
   return (
-    <footer className="mt-24 border-t border-border bg-surface">
+    <footer className="mt-12 border-t border-border bg-surface">
       <div className="container-page py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -63,10 +63,9 @@ export async function Footer() {
                 <a
                   href={`mailto:${contact.email}`}
                   className="flex items-center gap-2 transition-colors hover:text-primary"
-                  dir="ltr"
                 >
                   <Mail className="h-4 w-4 shrink-0" />
-                  {contact.email}
+                  <bdi dir="ltr" className="break-all">{contact.email}</bdi>
                 </a>
               </li>
               <li>
@@ -75,7 +74,7 @@ export async function Footer() {
                   className="flex items-center gap-2 transition-colors hover:text-primary"
                 >
                   <Phone className="h-4 w-4 shrink-0" />
-                  {contact.phoneDisplay}
+                  <bdi dir="ltr">{contact.phoneDisplay}</bdi>
                 </a>
               </li>
               <li>
@@ -86,7 +85,7 @@ export async function Footer() {
                   className="flex items-center gap-2 transition-colors hover:text-primary"
                 >
                   <Send className="h-4 w-4 shrink-0" />
-                  Telegram
+                  تلگرام
                 </a>
               </li>
               <li className="flex items-start gap-2">
@@ -106,10 +105,10 @@ export async function Footer() {
               {tNav("blog")}
             </Link>
             <a href="/rss.xml" className="transition-colors hover:text-primary">
-              RSS
+              خبرخوان
             </a>
             <a href="/sitemap.xml" className="transition-colors hover:text-primary">
-              Sitemap
+              نقشه‌ی سایت
             </a>
           </div>
         </div>

@@ -5,7 +5,8 @@ import { ArrowLeft, Check, Quote } from "lucide-react";
 import { getProjectBySlug, getProjects } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { GradientCover } from "@/components/ui/gradient-cover";
+import { ProjectCover, isImageSrc } from "@/components/ui/project-cover";
+import { getContentMode } from "@/lib/settings";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { Markdown } from "@/components/site/markdown";
@@ -45,6 +46,9 @@ export default async function ProjectDetailPage({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
+  const content = await getContentMode();
+  // Only real screenshots belong in the gallery.
+  const gallery = project.galleryList.filter(isImageSrc);
 
   const catLabel =
     projectCategories.find((c) => c.key === project.category)?.label ?? "پروژه";
@@ -73,10 +77,13 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="mt-8 overflow-hidden rounded-3xl border border-border shadow-soft-lg">
-          <GradientCover
+          <ProjectCover
             seed={project.slug}
-            icon="Sparkles"
-            className="aspect-[21/9] w-full"
+            category={project.category}
+            cover={project.cover}
+            alt={project.title}
+            priority
+            className="aspect-[16/10] w-full sm:aspect-[21/9]"
           />
         </div>
       </section>
@@ -84,15 +91,25 @@ export default async function ProjectDetailPage({
       {/* Results */}
       {project.resultsList.length > 0 && (
         <Section className="!py-14">
-          <div className="grid gap-4 rounded-3xl border border-border bg-card p-8 shadow-soft sm:grid-cols-3">
-            {project.resultsList.map((r, i) => (
-              <Reveal key={i} delay={i} className="text-center">
-                <div className="text-3xl font-black gradient-text md:text-4xl">
-                  {r.value}
-                </div>
-                <div className="mt-1 text-sm text-muted-foreground">{r.label}</div>
-              </Reveal>
-            ))}
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
+            <div className="mb-5 flex items-center justify-between gap-3">
+              <h2 className="font-sans text-lg font-bold">نتیجه برای کسب‌وکار</h2>
+              {content.placeholder && (
+                <span className="rounded-full border border-dashed border-rule-strong px-2.5 py-0.5 text-xs text-muted-foreground">
+                  اعداد نمونه
+                </span>
+              )}
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {project.resultsList.map((r, i) => (
+                <Reveal key={i} delay={i} className="rounded-2xl bg-surface p-4 text-center">
+                  <div className="ledger-figure text-3xl font-bold text-primary md:text-4xl">
+                    {r.value}
+                  </div>
+                  <div className="mt-1 text-sm text-muted-foreground">{r.label}</div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </Section>
       )}
@@ -141,15 +158,16 @@ export default async function ProjectDetailPage({
       )}
 
       {/* Gallery */}
-      {project.galleryList.length > 0 && (
+      {gallery.length > 0 && (
         <Section>
           <SectionHeading eyebrow="گالری" title="نمایی از پروژه" />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {project.galleryList.map((g, i) => (
-              <Reveal key={i} delay={i % 3}>
-                <GradientCover
+            {gallery.map((g, i) => (
+              <Reveal key={g} delay={i % 3}>
+                <ProjectCover
                   seed={g}
-                  icon="LayoutDashboard"
+                  cover={g}
+                  alt={`${project.title} — تصویر ${i + 1}`}
                   className="aspect-[4/3] w-full rounded-2xl border border-border shadow-soft"
                 />
               </Reveal>
