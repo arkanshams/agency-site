@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16 only allows listed qualities: 75 default, 85 cards, 90 heroes/screenshots.
+    qualities: [75, 85, 90],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "picsum.photos" },

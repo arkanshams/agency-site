@@ -2,6 +2,9 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Icon } from "./icon";
 
+/** `sizes` for images shown in the 1/2/3-column card grids. */
+export const CARD_SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
+
 /** True when a cover/gallery value is an actual image path (e.g. /uploads/…). */
 export function isImageSrc(value?: string | null): value is string {
   return !!value && (value.startsWith("/") || /^https?:\/\//.test(value));
@@ -34,6 +37,8 @@ export function ProjectCover({
   alt,
   className,
   priority,
+  sizes = CARD_SIZES,
+  quality = 85,
   children,
 }: {
   seed: string;
@@ -42,6 +47,9 @@ export function ProjectCover({
   alt: string;
   className?: string;
   priority?: boolean;
+  /** Rendered width hint; pass the real width for full-width heroes. */
+  sizes?: string;
+  quality?: number;
   children?: React.ReactNode;
 }) {
   if (isImageSrc(cover)) {
@@ -52,7 +60,8 @@ export function ProjectCover({
           alt={alt}
           fill
           priority={priority}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes={sizes}
+          quality={quality}
           className="object-cover"
         />
         {children}
@@ -212,6 +221,8 @@ export function ArticleCover({
   alt,
   className,
   priority,
+  sizes = CARD_SIZES,
+  quality = 85,
 }: {
   seed: string;
   categorySlug?: string | null;
@@ -219,6 +230,8 @@ export function ArticleCover({
   alt: string;
   className?: string;
   priority?: boolean;
+  sizes?: string;
+  quality?: number;
 }) {
   if (isImageSrc(cover)) {
     return (
@@ -228,7 +241,8 @@ export function ArticleCover({
           alt={alt}
           fill
           priority={priority}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes={sizes}
+          quality={quality}
           className="object-cover"
         />
       </div>

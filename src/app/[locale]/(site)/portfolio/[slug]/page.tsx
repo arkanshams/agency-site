@@ -83,7 +83,15 @@ export default async function ProjectDetailPage({
             cover={project.cover}
             alt={project.title}
             priority
-            className="aspect-[16/10] w-full sm:aspect-[21/9]"
+            // Full container width (max 80rem minus 2rem padding each side).
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            quality={90}
+            // Real screenshots keep their 16:10 frame; the drawn mockup can go wider.
+            className={
+              isImageSrc(project.cover)
+                ? "aspect-[16/10] w-full"
+                : "aspect-[16/10] w-full sm:aspect-[21/9]"
+            }
           />
         </div>
       </section>
@@ -178,6 +186,8 @@ export default async function ProjectDetailPage({
                   seed={g}
                   cover={g}
                   alt={`${project.title} — تصویر ${i + 1}`}
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                  quality={90}
                   className="aspect-[4/3] w-full rounded-2xl border border-border shadow-soft"
                 />
               </Reveal>

@@ -132,6 +132,9 @@ export default async function PostPage({
             cover={post.cover}
             alt={post.title}
             priority
+            // Hero sits in a max-w-5xl (64rem) column.
+            sizes="(min-width: 1088px) 1024px, 100vw"
+            quality={90}
             className="aspect-[16/9] w-full sm:aspect-[21/9]"
           />
         </div>
