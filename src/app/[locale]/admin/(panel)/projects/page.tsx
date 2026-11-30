@@ -3,7 +3,7 @@ import { Star, Eye, EyeOff, ExternalLink, Trash2 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { cn } from "@/lib/utils";
 import { AdminHeader, AdminCard, StatusBadge, EmptyState } from "@/components/admin/ui";
-import { GradientCover } from "@/components/ui/gradient-cover";
+import { ProjectCover, isImageSrc } from "@/components/ui/project-cover";
 import {
   toggleProjectFeatured,
   toggleProjectPublished,
@@ -34,7 +34,24 @@ export default async function AdminProjectsPage() {
               projectCategories.find((c) => c.key === p.category)?.label ?? p.category;
             return (
               <AdminCard key={p.id} className="overflow-hidden">
-                <GradientCover seed={p.slug} className="aspect-[16/9] w-full" label={cat} />
+                {/* Same cover the public site shows: the uploaded image, or the
+                    category mockup when none is set (flagged so it's easy to spot). */}
+                <ProjectCover
+                  seed={p.slug}
+                  category={p.category}
+                  cover={p.cover}
+                  alt={p.title}
+                  className="aspect-[16/10] w-full"
+                >
+                  <span className="absolute start-3 top-3 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+                    {cat}
+                  </span>
+                  {!isImageSrc(p.cover) && (
+                    <span className="absolute end-3 top-3 rounded-full bg-warning/90 px-2.5 py-1 text-xs font-medium text-ink">
+                      بدون کاور
+                    </span>
+                  )}
+                </ProjectCover>
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-bold line-clamp-1">{p.title}</h3>
