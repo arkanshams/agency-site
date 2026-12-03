@@ -4,8 +4,10 @@ import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Check, Quote } from "lucide-react";
 import { getProjectBySlug, getProjects } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { toFaDigits } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ProjectCover, isImageSrc } from "@/components/ui/project-cover";
+import { Lightbox, LightboxTrigger, type LightboxImage } from "@/components/ui/lightbox";
 import { getContentMode } from "@/lib/settings";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
@@ -57,8 +59,33 @@ export default async function ProjectDetailPage({
     { name: project.title, url: `/portfolio/${project.slug}` },
   ];
 
+  // Real images only (the drawn fallback cover isn't worth enlarging).
+  const hasCover = isImageSrc(project.cover);
+  const viewerImages: LightboxImage[] = [
+    ...(hasCover ? [{ src: project.cover!, alt: project.title }] : []),
+    ...gallery.map((g, i) => ({ src: g, alt: `${project.title} — تصویر ${toFaDigits(i + 1)}` })),
+  ];
+  const galleryOffset = hasCover ? 1 : 0;
+
+  const coverEl = (
+    <ProjectCover
+      seed={project.slug}
+      category={project.category}
+      cover={project.cover}
+      alt={project.title}
+      priority
+      // Full container width (max 80rem minus 2rem padding each side).
+      sizes="(min-width: 1280px) 1216px, 100vw"
+      quality={90}
+      // Real screenshots keep their 16:10 frame; the drawn mockup can go wider.
+      className={
+        hasCover ? "aspect-[16/10] w-full" : "aspect-[16/10] w-full sm:aspect-[21/9]"
+      }
+    />
+  );
+
   return (
-    <>
+    <Lightbox images={viewerImages}>
       <JsonLd data={breadcrumbSchema(crumbs)} />
 
       {/* Hero */}
@@ -77,22 +104,13 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="mt-8 overflow-hidden rounded-3xl border border-border shadow-soft-lg">
-          <ProjectCover
-            seed={project.slug}
-            category={project.category}
-            cover={project.cover}
-            alt={project.title}
-            priority
-            // Full container width (max 80rem minus 2rem padding each side).
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            quality={90}
-            // Real screenshots keep their 16:10 frame; the drawn mockup can go wider.
-            className={
-              isImageSrc(project.cover)
-                ? "aspect-[16/10] w-full"
-                : "aspect-[16/10] w-full sm:aspect-[21/9]"
-            }
-          />
+          {hasCover ? (
+            <LightboxTrigger index={0} label={project.title}>
+              {coverEl}
+            </LightboxTrigger>
+          ) : (
+            coverEl
+          )}
         </div>
       </section>
 
@@ -182,14 +200,20 @@ export default async function ProjectDetailPage({
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {gallery.map((g, i) => (
               <Reveal key={g} delay={i % 3}>
-                <ProjectCover
-                  seed={g}
-                  cover={g}
-                  alt={`${project.title} — تصویر ${i + 1}`}
-                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                  quality={90}
-                  className="aspect-[4/3] w-full rounded-2xl border border-border shadow-soft"
-                />
+                <LightboxTrigger
+                  index={galleryOffset + i}
+                  label={`${project.title} — تصویر ${toFaDigits(i + 1)}`}
+                  className="overflow-hidden rounded-2xl"
+                >
+                  <ProjectCover
+                    seed={g}
+                    cover={g}
+                    alt={`${project.title} — تصویر ${toFaDigits(i + 1)}`}
+                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                    quality={90}
+                    className="aspect-[4/3] w-full rounded-2xl border border-border shadow-soft transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </LightboxTrigger>
               </Reveal>
             ))}
           </div>
@@ -243,6 +267,6 @@ export default async function ProjectDetailPage({
       )}
 
       <CTA />
-    </>
+    </Lightbox>
   );
 }

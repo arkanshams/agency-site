@@ -308,6 +308,24 @@
     mask-image: linear-gradient(to bottom, black, transparent 85%);
   }
 
+  /* Full-screen image viewer (components/ui/lightbox.tsx). */
+  .lightbox::backdrop {
+    background: rgba(5, 8, 15, 0.92);
+    backdrop-filter: blur(6px);
+  }
+  .lightbox[open] {
+    animation: fade-in 0.2s ease both;
+  }
+  .lightbox[open] .lightbox-img {
+    animation: scale-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox[open],
+    .lightbox[open] .lightbox-img {
+      animation: none;
+    }
+  }
+
   /* Ledger: structured rows with hairline rules + tabular monospace figures. */
   .ledger-row + .ledger-row {
     border-top: 1px dashed var(--rule-strong);
