@@ -28,6 +28,8 @@ export async function generateMetadata({
     title: `#${tag.name} — مقالات`,
     description: `همه‌ی مقالات با برچسب ${tag.name}.`,
     path: `/blog/tag/${tag.slug}`,
+    // Thin listings that repeat the blog index: crawlable, not indexed.
+    noIndex: true,
   });
 }
 

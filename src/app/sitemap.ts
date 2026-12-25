@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/config/site";
+import { getTestimonials } from "@/lib/queries";
+import { isSampleProject, isSampleTestimonial } from "@/lib/sample-content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
@@ -11,12 +13,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/portfolio`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/blog`, changeFrequency: "daily", priority: 0.8 },
     { url: `${base}/about`, changeFrequency: "yearly", priority: 0.6 },
-    { url: `${base}/testimonials`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/contact`, changeFrequency: "yearly", priority: 0.7 },
   ];
 
   try {
-    const [services, projects, posts, categories, tags] = await Promise.all([
+    const [services, projects, posts, categories, testimonials] = await Promise.all([
       prisma.service.findMany({
         where: { published: true },
         select: { slug: true, updatedAt: true },
@@ -30,18 +31,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, updatedAt: true },
       }),
       prisma.category.findMany({ select: { slug: true } }),
-      prisma.tag.findMany({ select: { slug: true } }),
+      getTestimonials(),
     ]);
+
+    // Only indexable pages belong here: sample content and the thin tag
+    // listings are marked noindex on the pages themselves.
+    const hasRealTestimonials = testimonials.some((t) => !isSampleTestimonial(t));
 
     return [
       ...staticRoutes,
+      ...(hasRealTestimonials
+        ? [{ url: `${base}/testimonials`, changeFrequency: "monthly" as const, priority: 0.6 }]
+        : []),
       ...services.map((s) => ({
         url: `${base}/services/${s.slug}`,
         lastModified: s.updatedAt,
         changeFrequency: "monthly" as const,
         priority: 0.8,
       })),
-      ...projects.map((p) => ({
+      ...projects.filter((p) => !isSampleProject(p)).map((p) => ({
         url: `${base}/portfolio/${p.slug}`,
         lastModified: p.updatedAt,
         changeFrequency: "monthly" as const,
@@ -57,11 +65,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${base}/blog/category/${c.slug}`,
         changeFrequency: "weekly" as const,
         priority: 0.5,
-      })),
-      ...tags.map((t) => ({
-        url: `${base}/blog/tag/${t.slug}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.4,
       })),
     ];
   } catch {

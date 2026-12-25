@@ -26,7 +26,9 @@ export function pageMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: noIndex ? { index: false, follow: false } : undefined,
+    // Leave the key out when indexable: even `undefined` would replace the root
+    // layout's robots (max-image-preview etc.).
+    ...(noIndex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type,
       url,

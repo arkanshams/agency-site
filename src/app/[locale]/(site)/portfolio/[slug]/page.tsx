@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Check, Quote } from "lucide-react";
 import { getProjectBySlug, getProjects } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { isSampleProject } from "@/lib/sample-content";
 import { toFaDigits } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ProjectCover, isImageSrc } from "@/components/ui/project-cover";
@@ -37,6 +38,7 @@ export async function generateMetadata({
     description: project.summary,
     path: `/portfolio/${project.slug}`,
     ogTitle: project.title,
+    noIndex: isSampleProject(project),
   });
 }
 

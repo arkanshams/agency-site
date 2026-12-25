@@ -23,9 +23,9 @@ export const siteConfig = {
 
   // --- Contact ---
   contact: {
-    email: "arkanShams497@gmai.com",
+    email: "arkanShams497@gmail.com",
     phone: "+989374542631",
-    phoneDisplay: "0912 454 2631",
+    phoneDisplay: "0937 454 2631",
     telegram: "https://t.me/Arkan_Shams",
     telegramHandle: "@Arkan_Shams",
     whatsapp: "https://wa.me/989374542631",
