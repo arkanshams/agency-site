@@ -1,6 +1,7 @@
 import { Quote } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { RatingStars } from "@/components/ui/rating-stars";
+import { isImportedReview } from "@/lib/reviews/source";
 import { cn } from "@/lib/utils";
 import type { Testimonial } from "@prisma/client";
 
@@ -19,18 +20,26 @@ export function TestimonialCard({
       )}
     >
       <Quote className="absolute end-6 top-6 h-8 w-8 text-primary/15" />
-      <RatingStars rating={testimonial.rating} className="mb-4" />
-      <blockquote className="mb-6 flex-1 leading-8 text-foreground/90">
+      <RatingStars rating={testimonial.rating} className="mb-4 self-start" />
+      <blockquote className="mb-6 flex-1 whitespace-pre-line leading-8 text-foreground/90">
         «{testimonial.review}»
       </blockquote>
       <figcaption className="flex items-center gap-3 border-t border-border pt-5">
-        <Avatar name={testimonial.clientName} src={testimonial.avatar} size={44} />
-        <div>
+        <Avatar name={testimonial.clientName} src={testimonial.avatar} size={44} className="shrink-0" />
+        <div className="min-w-0">
           <div className="text-sm font-bold">{testimonial.clientName}</div>
+          {testimonial.projectName && (
+            <div className="mt-0.5 line-clamp-2 text-xs leading-5 text-foreground/80">
+              {testimonial.projectName}
+            </div>
+          )}
           {testimonial.company && (
             <div className="text-xs text-muted-foreground">
               {testimonial.company}
             </div>
+          )}
+          {isImportedReview(testimonial) && (
+            <div className="mt-0.5 text-xs text-muted-foreground">ثبت‌شده در پارس‌کدرز</div>
           )}
         </div>
       </figcaption>

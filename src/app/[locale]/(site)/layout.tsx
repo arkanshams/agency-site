@@ -4,6 +4,8 @@ import { FloatingContact } from "@/components/site/floating-contact";
 import { CookieConsent } from "@/components/site/cookie-consent";
 import { Analytics } from "@/components/site/analytics";
 import { SampleNotice } from "@/components/site/sample-notice";
+import { getTestimonials } from "@/lib/queries";
+import { isSampleTestimonial } from "@/lib/sample-content";
 import { getContact, getContentMode } from "@/lib/settings";
 
 export default async function SiteLayout({
@@ -11,10 +13,16 @@ export default async function SiteLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [contact, content] = await Promise.all([getContact(), getContentMode()]);
+  const [contact, content, testimonials] = await Promise.all([
+    getContact(),
+    getContentMode(),
+    getTestimonials(),
+  ]);
   return (
     <div className="flex min-h-screen flex-col">
-      {content.placeholder && <SampleNotice />}
+      {content.placeholder && (
+        <SampleNotice sampleReviews={testimonials.every(isSampleTestimonial)} />
+      )}
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

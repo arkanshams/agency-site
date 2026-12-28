@@ -5,6 +5,8 @@ import { revalidatePublicSite } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
+import { isImportedReview } from "@/lib/reviews/source";
+import { ignoreImportedReview, syncParscodersReviews } from "@/lib/reviews/sync";
 import { logActivity } from "./log";
 
 async function ensureAuth() {
@@ -50,10 +52,19 @@ export async function updateTestimonial(id: string, formData: FormData) {
 
 export async function deleteTestimonial(id: string) {
   const s = await ensureAuth();
+  if (isImportedReview({ id })) await ignoreImportedReview(id);
   await prisma.testimonial.delete({ where: { id } });
   await logActivity(s.sub, "delete", "testimonial", id);
   revalidatePath("/admin/testimonials");
   revalidatePublicSite();
+}
+
+/** "Import now" button; the result is shown from the stored sync status. */
+export async function syncTestimonials() {
+  const s = await ensureAuth();
+  const status = await syncParscodersReviews(s.sub);
+  revalidatePath("/admin/testimonials");
+  if (status.added) revalidatePublicSite();
 }
 
 export async function toggleTestimonialFeatured(id: string) {

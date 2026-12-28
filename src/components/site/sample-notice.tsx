@@ -5,7 +5,7 @@ import { Info } from "lucide-react";
  * (Admin → Settings). Makes it explicit that statistics, testimonials and
  * case studies are samples, so nothing invented is presented as real.
  */
-export function SampleNotice() {
+export function SampleNotice({ sampleReviews }: { sampleReviews: boolean }) {
   return (
     <div
       role="note"
@@ -15,7 +15,7 @@ export function SampleNotice() {
         <Info className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
         <span className="sm:hidden">نسخه‌ی پیش‌نمایش — آمار و نمونه‌کارها فعلاً نمونه هستند.</span>
         <span className="hidden sm:inline">
-          نسخه‌ی پیش‌نمایش: آمار، نظرات مشتریان و نمونه‌کارهای این سایت فعلاً نمونه هستند و به‌زودی با اطلاعات واقعی جایگزین می‌شوند.
+          نسخه‌ی پیش‌نمایش: {sampleReviews ? "آمار، نظرات مشتریان" : "آمار"} و نمونه‌کارهای این سایت فعلاً نمونه هستند و به‌زودی با اطلاعات واقعی جایگزین می‌شوند.
         </span>
       </div>
     </div>

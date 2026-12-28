@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTestimonials } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
 import { isSampleTestimonial } from "@/lib/sample-content";
+import { isImportedReview } from "@/lib/reviews/source";
 import { toFaDigits } from "@/lib/utils";
 import { PageHeader } from "@/components/site/page-header";
 import { Section } from "@/components/ui/section";
@@ -28,16 +29,18 @@ export default async function TestimonialsPage() {
   const testimonials = await getTestimonials();
   // Samples never count towards the rating, on the page or in structured data.
   const real = testimonials.filter((t) => !isSampleTestimonial(t));
+  // Google forbids review markup for ratings collected on another site.
+  const own = real.filter((t) => !isImportedReview(t));
   const avg = real.reduce((s, t) => s + t.rating, 0) / Math.max(1, real.length);
 
   return (
     <>
       <JsonLd
         data={[
-          ...(real.length > 0
+          ...(own.length > 0
             ? [
                 reviewSchema(
-                  real.map((t) => ({
+                  own.map((t) => ({
                     clientName: t.clientName,
                     rating: t.rating,
                     review: t.review,

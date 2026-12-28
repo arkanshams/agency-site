@@ -1,21 +1,32 @@
 import Link from "next/link";
 import { Star, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { truncate, cn } from "@/lib/utils";
+import { getSyncStatus } from "@/lib/reviews/sync";
+import { isImportedReview } from "@/lib/reviews/source";
+import { truncate, cn, toFaDigits } from "@/lib/utils";
 import { AdminHeader, AdminCard, EmptyState } from "@/components/admin/ui";
+import { SyncReviewsButton } from "@/components/admin/sync-reviews-button";
 import { Avatar } from "@/components/ui/avatar";
 import {
   deleteTestimonial,
+  syncTestimonials,
   toggleTestimonialFeatured,
   toggleTestimonialHidden,
 } from "@/lib/actions/testimonials";
 
 export const dynamic = "force-dynamic";
 
+const syncTime = new Intl.DateTimeFormat("fa-IR", {
+  dateStyle: "long",
+  timeStyle: "short",
+  timeZone: "Asia/Tehran",
+});
+
 export default async function AdminTestimonialsPage() {
-  const testimonials = await prisma.testimonial.findMany({
-    orderBy: { order: "asc" },
-  });
+  const [testimonials, sync] = await Promise.all([
+    prisma.testimonial.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
+    getSyncStatus(),
+  ]);
 
   return (
     <>
@@ -24,6 +35,26 @@ export default async function AdminTestimonialsPage() {
         description="مدیریت نظرات نمایش‌داده‌شده در سایت."
         action={{ label: "افزودن نظر", href: "/admin/testimonials/new" }}
       />
+
+      <AdminCard className="mb-6 flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
+        <div className="text-sm">
+          <div className="font-semibold">نظرهای پارس‌کدرز</div>
+          <p className={cn("mt-1", sync && !sync.ok ? "text-danger" : "text-muted-foreground")}>
+            {!sync
+              ? "هنوز نظری دریافت نشده است."
+              : `آخرین بررسی: ${syncTime.format(new Date(sync.at))} — ${
+                  sync.ok
+                    ? sync.added
+                      ? `${toFaDigits(sync.added)} نظر جدید اضافه شد.`
+                      : "نظر جدیدی نبود."
+                    : sync.error
+                }`}
+          </p>
+        </div>
+        <form action={syncTestimonials}>
+          <SyncReviewsButton />
+        </form>
+      </AdminCard>
 
       {testimonials.length === 0 ? (
         <EmptyState
@@ -50,6 +81,11 @@ export default async function AdminTestimonialsPage() {
                         <Star key={i} className="h-3 w-3 fill-star" />
                       ))}
                     </span>
+                    {isImportedReview(t) && (
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">
+                        پارس‌کدرز
+                      </span>
+                    )}
                     {t.featured && (
                       <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
                         ویژه
@@ -61,6 +97,9 @@ export default async function AdminTestimonialsPage() {
                       </span>
                     )}
                   </div>
+                  {t.projectName && (
+                    <p className="mt-1 text-xs text-foreground/80">{truncate(t.projectName, 100)}</p>
+                  )}
                   <p className="mt-1 text-sm text-muted-foreground">
                     {truncate(t.review, 90)}
                   </p>

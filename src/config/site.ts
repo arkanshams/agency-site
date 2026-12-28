@@ -42,6 +42,9 @@ export const siteConfig = {
     telegram: "https://t.me/Arkan_Shams",
   },
 
+  // Public freelancer profile that employer reviews are imported from.
+  parscodersUrl: "https://parscoders.com/resume/112628/arkan-shams",
+
   // --- Trust stats (also editable via admin settings) ---
   stats: {
     projects: 120,

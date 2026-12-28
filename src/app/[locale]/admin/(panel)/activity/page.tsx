@@ -10,6 +10,7 @@ const actionLabels: Record<string, string> = {
   create: "ایجاد",
   update: "ویرایش",
   delete: "حذف",
+  import: "دریافت از پارس‌کدرز",
 };
 const entityLabels: Record<string, string> = {
   auth: "احراز هویت",

@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { isSampleTestimonial } from "@/lib/sample-content";
 import { prisma } from "@/lib/prisma";
 import { parseJSON } from "@/lib/utils";
 import type {
@@ -190,15 +191,21 @@ export const getTags = cache(async () => {
 /* Testimonials / FAQ                                                  */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Newest first. `order` (0 by default) can still push an item up or down from
+ * the admin. Samples only show until the first genuine review exists.
+ */
 export const getTestimonials = cache(async (featuredOnly = false) => {
-  return prisma.testimonial.findMany({
+  const all = await prisma.testimonial.findMany({
     where: {
       approved: true,
       hidden: false,
       ...(featuredOnly ? { featured: true } : {}),
     },
-    orderBy: { order: "asc" },
+    orderBy: [{ order: "asc" }, { createdAt: "desc" }],
   });
+  const real = all.filter((t) => !isSampleTestimonial(t));
+  return real.length > 0 ? real : all;
 });
 
 export const getFaqs = cache(async () => {
