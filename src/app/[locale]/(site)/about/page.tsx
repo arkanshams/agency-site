@@ -6,7 +6,6 @@ import {
   CalendarCheck,
   Check,
   Code2,
-  ExternalLink,
   Handshake,
   Lightbulb,
 } from "lucide-react";
@@ -129,15 +128,6 @@ export default async function AboutPage() {
                   </div>
                 ))}
               </div>
-              <a
-                href={siteConfig.parscodersUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
-              >
-                {t("ledger.verify")}
-                <ExternalLink className="h-4 w-4" aria-hidden />
-              </a>
             </Reveal>
           )}
         </div>

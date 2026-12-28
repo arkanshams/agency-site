@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getHero, getStats, getContentMode } from "@/lib/settings";
@@ -10,7 +10,7 @@ import { siteConfig } from "@/config/site";
 /**
  * Homepage hero: headline on the start side, and the track record on the end
  * side — the Parscoders figures as a structured ledger (hairline rules,
- * tabular figures, saffron highlights) with a link to check them.
+ * tabular figures, saffron highlights).
  */
 export async function Hero() {
   const [hero, stats, content, t] = await Promise.all([
@@ -136,18 +136,6 @@ export async function Hero() {
                 </div>
               ))}
             </dl>
-
-            <footer className="border-t border-rule-strong bg-surface/60 text-sm">
-              <a
-                href={siteConfig.parscodersUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-6 py-3.5 font-medium text-primary transition-colors hover:bg-primary-soft"
-              >
-                {t("ledger.verify")}
-                <ExternalLink className="h-4 w-4" aria-hidden />
-              </a>
-            </footer>
           </figure>
         </div>
       </div>
