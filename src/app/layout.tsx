@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.seo.defaultTitle,
     description: siteConfig.description,
-    creator: siteConfig.seo.twitterHandle,
     images: ["/api/og"],
   },
   robots: {

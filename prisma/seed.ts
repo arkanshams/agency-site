@@ -5,6 +5,7 @@ import { projects } from "./data/projects";
 import { testimonials } from "./data/testimonials";
 import { faqs } from "./data/faqs";
 import { categories, tags, posts } from "./data/posts";
+import { heroSubtitle } from "./data/hero";
 import { siteConfig } from "../src/config/site";
 
 const prisma = new PrismaClient();
@@ -212,13 +213,11 @@ async function main() {
       badge: "پذیرش پروژه‌ی جدید",
       title: "نرم‌افزاری که کسب‌وکار شما را جلو می‌برد",
       highlight: "کسب‌وکار شما را جلو می‌برد",
-      subtitle:
-        "طراحی وب‌سایت، فروشگاه اینترنتی، اپلیکیشن وب، ربات تلگرام و اتوماسیون — با تمرکز بر حل مسئله‌ی واقعی و رشد فروش شما.",
+      subtitle: heroSubtitle,
       primaryCta: { label: "درخواست پروژه", href: "/contact" },
       secondaryCta: { label: "مشاهده نمونه‌کارها", href: "/portfolio" },
     },
-    // Sample figures — labelled "اعداد نمونه" on the site while content mode
-    // is "placeholder". Replace with real numbers in Admin → Settings.
+    // Real figures from the public Parscoders profile (see siteConfig.stats).
     stats: siteConfig.stats,
     contact: {
       email: siteConfig.contact.email,

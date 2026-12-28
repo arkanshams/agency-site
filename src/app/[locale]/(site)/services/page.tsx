@@ -15,7 +15,7 @@ import { toFaDigits } from "@/lib/utils";
 export const metadata: Metadata = pageMetadata({
   title: "خدمات — طراحی وب‌سایت، نرم‌افزار و اتوماسیون",
   description:
-    "همه‌ی خدمات نرم‌افزاری برای رشد کسب‌وکار شما: طراحی وب‌سایت و فروشگاه، اپلیکیشن وب، ربات تلگرام، CRM، اتوماسیون و نرم‌افزار سفارشی.",
+    "خدمات من: طراحی وب‌سایت و فروشگاه اینترنتی، اپلیکیشن وب، ربات تلگرام، CRM، اتوماسیون و نرم‌افزار سفارشی. مشاوره‌ی اولیه رایگان است.",
   path: "/services",
 });
 
@@ -42,8 +42,8 @@ export default async function ServicesPage() {
       <JsonLd data={breadcrumbSchema([{ name: "خدمات", url: "/services" }])} />
       <PageHeader
         eyebrow="خدمات"
-        title="راهکارهای نرم‌افزاری برای هر نیاز کسب‌وکار"
-        description="نیازتان را از دسته‌های زیر پیدا کنید. اگر مطمئن نیستید کدام مناسب است، در جلسه‌ی مشاوره‌ی رایگان با هم انتخاب می‌کنیم."
+        title="خدمات طراحی سایت، ربات و نرم‌افزار"
+        description="نیازتان را از دسته‌های زیر پیدا کنید. اگر مطمئن نیستید کدام به کارتان می‌آید، بپرسید؛ مشاوره‌ی اولیه رایگان است."
         breadcrumbs={[{ name: "خدمات", href: "/services" }]}
       />
 
@@ -64,7 +64,7 @@ export default async function ServicesPage() {
 
       <Section className="!pt-10 md:!pt-14">
         <div className="space-y-14 md:space-y-20">
-          {groups.map((g, gi) => (
+          {groups.map((g) => (
             <section key={g.id} id={g.id} className="scroll-mt-36" aria-labelledby={`${g.id}-title`}>
               <div className="mb-6 flex items-end justify-between gap-4 border-b border-rule-strong pb-4 md:mb-8">
                 <div>
@@ -73,8 +73,8 @@ export default async function ServicesPage() {
                   </h2>
                   <p className="mt-1 text-sm leading-7 text-muted-foreground">{g.description}</p>
                 </div>
-                <span className="ledger-figure shrink-0 text-xs text-muted-foreground" dir="ltr">
-                  {toFaDigits(String(gi + 1).padStart(2, "0"))} · {toFaDigits(g.items.length)}
+                <span className="shrink-0 text-xs text-muted-foreground">
+                  {toFaDigits(g.items.length)} خدمت
                 </span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">

@@ -7,16 +7,12 @@ import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 
 export async function Footer() {
-  const [contact, t, tNav] = await Promise.all([
-    getContact(),
-    getTranslations("footer"),
-    getTranslations("nav"),
-  ]);
+  const [contact, t] = await Promise.all([getContact(), getTranslations("footer")]);
   const year = new Intl.DateTimeFormat("fa-IR", {
     year: "numeric",
   }).format(new Date());
 
-  const colTitles = [t("colServices"), t("colCompany"), t("colResources")];
+  const colTitles = [t("colServices"), t("colAbout"), t("colStart")];
 
   return (
     <footer className="mt-12 border-t border-border bg-surface">
@@ -96,21 +92,10 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-sm text-muted-foreground sm:flex-row">
+        <div className="mt-12 border-t border-border pt-8 text-center text-sm text-muted-foreground sm:text-start">
           <p>
             © {year} {siteConfig.brand} — {t("rights")}
           </p>
-          <div className="flex items-center gap-5">
-            <Link href="/blog" className="transition-colors hover:text-primary">
-              {tNav("blog")}
-            </Link>
-            <a href="/rss.xml" className="transition-colors hover:text-primary">
-              خبرخوان
-            </a>
-            <a href="/sitemap.xml" className="transition-colors hover:text-primary">
-              نقشه‌ی سایت
-            </a>
-          </div>
         </div>
       </div>
     </footer>

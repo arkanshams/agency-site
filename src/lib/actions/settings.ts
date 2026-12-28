@@ -42,6 +42,7 @@ export async function updateSettings(formData: FormData) {
     clients: num("stats_clients"),
     experienceYears: num("stats_experience"),
     satisfaction: num("stats_satisfaction"),
+    rating: num("stats_rating"),
   });
 
   await setSetting("contact", {

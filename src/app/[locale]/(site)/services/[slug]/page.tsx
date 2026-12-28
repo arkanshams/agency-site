@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { getServiceBySlug, getServices } from "@/lib/queries";
+import { serviceGroups } from "@/config/service-groups";
 import { pageMetadata } from "@/lib/seo";
 import { toFaDigits } from "@/lib/utils";
 import { Icon } from "@/components/ui/icon";
@@ -47,7 +48,13 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const all = await getServices();
-  const related = all.filter((s) => s.slug !== slug).slice(0, 3);
+  // Same group first, so "related" really means related; fill up from the rest.
+  const group = serviceGroups.find((g) => g.slugs.includes(slug))?.slugs ?? [];
+  const others = all.filter((s) => s.slug !== slug);
+  const related = [
+    ...others.filter((s) => group.includes(s.slug)),
+    ...others.filter((s) => !group.includes(s.slug)),
+  ].slice(0, 3);
 
   const crumbs = [
     { name: "خدمات", url: "/services" },
@@ -90,14 +97,14 @@ export default async function ServiceDetailPage({
                   href="/contact"
                   className="btn-shine inline-flex h-12 items-center justify-center gap-2 rounded-full gradient-brand px-7 text-sm font-semibold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-glow"
                 >
-                  درخواست این خدمت
+                  درخواست مشاوره‌ی رایگان
                   <ArrowLeft className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/portfolio"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card px-7 text-sm font-semibold transition-all hover:border-primary/40"
                 >
-                  نمونه‌کارهای مرتبط
+                  دیدن نمونه‌کارها
                 </Link>
               </div>
             </div>
@@ -110,7 +117,7 @@ export default async function ServiceDetailPage({
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <h2 className="mb-5 text-2xl font-bold md:text-3xl">
-              درباره‌ی خدمت {service.title}
+              درباره‌ی {service.title}
             </h2>
             <Markdown content={service.overview} />
           </div>
@@ -118,16 +125,16 @@ export default async function ServiceDetailPage({
           {/* Sticky sidebar CTA */}
           <aside className="lg:col-span-4">
             <div className="sticky top-24 rounded-2xl border border-border bg-card p-6 shadow-soft">
-              <h3 className="text-lg font-bold">آماده‌ی شروع هستید؟</h3>
+              <h3 className="text-lg font-bold">سؤالی دارید؟</h3>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                در یک جلسه‌ی مشاوره‌ی رایگان، نیاز شما را بررسی می‌کنیم و بهترین
-                راهکار را پیشنهاد می‌دهم.
+                بگویید چه می‌خواهید تا زمان و هزینه‌ی تقریبی را بگویم. مشاوره‌ی
+                اولیه رایگان است.
               </p>
               <Link
                 href="/contact"
                 className="mt-5 flex h-12 items-center justify-center gap-2 rounded-full gradient-brand text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
-                مشاوره‌ی رایگان
+                پیام بدهید
                 <ArrowLeft className="h-4 w-4" />
               </Link>
             </div>
@@ -140,7 +147,7 @@ export default async function ServiceDetailPage({
         <Section className="bg-surface">
           <SectionHeading
             eyebrow="مزایا"
-            title={`چرا ${service.title} برای کسب‌وکار شما ارزشمند است`}
+            title="چه کمکی به شما می‌کند؟"
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {service.benefitsList.map((b, i) => (
@@ -169,7 +176,7 @@ export default async function ServiceDetailPage({
                 align="start"
                 eyebrow="امکانات"
                 title="چه چیزی تحویل می‌گیرید"
-                description="مجموعه‌ای کامل از امکاناتی که این خدمت را برای کسب‌وکار شما مؤثر می‌کند."
+                description="بسته به نیازتان می‌شود بخش‌هایی را کم یا زیاد کرد."
               />
             </div>
             <div className="lg:col-span-7">
@@ -194,9 +201,8 @@ export default async function ServiceDetailPage({
       {service.processList.length > 0 && (
         <Section className="bg-surface">
           <SectionHeading
-            eyebrow="فرایند اجرا"
-            title="مسیر اجرای پروژه"
-            description="یک فرایند شفاف و مرحله‌به‌مرحله از شروع تا تحویل."
+            eyebrow="روند کار"
+            title="از اولین پیام تا تحویل"
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {service.processList.map((step, i) => (
@@ -237,7 +243,7 @@ export default async function ServiceDetailPage({
       {/* Related services (internal links) */}
       {related.length > 0 && (
         <Section className="bg-surface">
-          <SectionHeading eyebrow="خدمات مرتبط" title="شاید به این‌ها هم نیاز داشته باشید" />
+          <SectionHeading eyebrow="خدمات مرتبط" title="شاید این‌ها هم به کارتان بیاید" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((s, i) => (
               <Reveal key={s.id} delay={i}>

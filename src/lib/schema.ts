@@ -20,12 +20,7 @@ export function organizationSchema() {
       name: siteConfig.name,
       jobTitle: siteConfig.role,
     },
-    sameAs: [
-      siteConfig.social.github,
-      siteConfig.social.linkedin,
-      siteConfig.social.twitter,
-      siteConfig.social.telegram,
-    ].filter(Boolean),
+    sameAs: [siteConfig.contact.telegram, siteConfig.parscodersUrl],
   };
 }
 
@@ -35,15 +30,12 @@ export function personSchema() {
     "@type": "Person",
     "@id": `${siteConfig.url}/#person`,
     name: siteConfig.name,
+    alternateName: siteConfig.latinName,
     jobTitle: siteConfig.role,
     url: siteConfig.url,
     email: siteConfig.contact.email,
     description: siteConfig.description,
-    sameAs: [
-      siteConfig.social.github,
-      siteConfig.social.linkedin,
-      siteConfig.social.twitter,
-    ].filter(Boolean),
+    sameAs: [siteConfig.contact.telegram, siteConfig.parscodersUrl],
   };
 }
 

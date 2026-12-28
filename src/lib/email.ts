@@ -123,8 +123,8 @@ export function contactAutoReplyHtml(name: string, brand: string): string {
     <div style="background:linear-gradient(135deg,#0b1220,#16243d);padding:24px 28px;color:#f1f4f9;border-bottom:3px solid #e8a33d;font-size:18px;font-weight:800">${esc(brand)}</div>
     <div style="padding:24px 28px;color:#0f172a;line-height:2;font-size:14px">
       <p>سلام ${esc(name)} عزیز،</p>
-      <p>پیام شما با موفقیت دریافت شد. ممنون که تماس گرفتید 🙏</p>
-      <p>در کوتاه‌ترین زمان ممکن (معمولاً کمتر از ۲۴ ساعت کاری) پاسخ شما را می‌دهم و درباره‌ی پروژه صحبت می‌کنیم.</p>
+      <p>پیامتان رسید. ممنون که تماس گرفتید.</p>
+      <p>معمولاً تا ۲۴ ساعت جواب می‌دهم. اگر کارتان فوری است، در تلگرام یا واتساپ پیام بدهید.</p>
       <p style="color:#64748b;font-size:13px;margin-top:24px">با احترام،<br/>${esc(brand)}</p>
     </div>
   </div>

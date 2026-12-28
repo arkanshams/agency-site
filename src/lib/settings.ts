@@ -11,11 +11,26 @@ export interface HeroSettings {
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
 }
+/** Track record shown on the home and about pages. A value of 0 hides it. */
 export interface StatsSettings {
   projects: number;
   clients: number;
   experienceYears: number;
+  /** Successful projects, in percent. */
   satisfaction: number;
+  /** Average employer rating out of 10. */
+  rating: number;
+}
+
+/**
+ * The first releases seeded these invented figures as a placeholder. They must
+ * never be shown as a real track record, so a row that still holds them is
+ * treated as "not set" and the real figures in siteConfig are used instead.
+ */
+function isSampleStats(s: Partial<StatsSettings>): boolean {
+  return (
+    s.projects === 120 && s.clients === 80 && s.experienceYears === 8 && s.satisfaction === 98
+  );
 }
 /**
  * Content mode. While `placeholder` is true the public site labels sample
@@ -62,7 +77,9 @@ export async function getHero(): Promise<HeroSettings> {
 
 export async function getStats(): Promise<StatsSettings> {
   const all = await getAllSettings();
-  return (all.stats as StatsSettings) ?? siteConfig.stats;
+  const stats = all.stats as Partial<StatsSettings> | null | undefined;
+  if (!stats || isSampleStats(stats)) return siteConfig.stats;
+  return { projects: 0, clients: 0, experienceYears: 0, satisfaction: 0, rating: 0, ...stats };
 }
 
 export async function getContact(): Promise<ContactSettings> {

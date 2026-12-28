@@ -10,12 +10,18 @@ import { Pagination } from "@/components/site/pagination";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = pageMetadata({
-  title: "وبلاگ — مقالات کسب‌وکار و نرم‌افزار",
+const meta = pageMetadata({
+  title: "وبلاگ — راهنمای سایت، ربات و نرم‌افزار",
   description:
-    "مقالات و راهنماهای کاربردی درباره‌ی طراحی وب‌سایت، اتوماسیون، ربات تلگرام، CRM و هوش مصنوعی برای رشد کسب‌وکار شما.",
+    "راهنماهای کوتاه درباره‌ی طراحی وب‌سایت، هزینه‌ی سایت، ربات تلگرام، اتوماسیون، CRM و هوش مصنوعی، به زبان ساده.",
   path: "/blog",
 });
+
+export const metadata: Metadata = {
+  ...meta,
+  // Lets feed readers find the RSS feed from the blog address.
+  alternates: { ...meta.alternates, types: { "application/rss+xml": "/rss.xml" } },
+};
 
 export default async function BlogPage({
   searchParams,
@@ -34,8 +40,8 @@ export default async function BlogPage({
       <JsonLd data={breadcrumbSchema([{ name: "وبلاگ", url: "/blog" }])} />
       <PageHeader
         eyebrow="وبلاگ"
-        title="دانش کاربردی برای رشد کسب‌وکار"
-        description="راهنماها و تحلیل‌هایی درباره‌ی نرم‌افزار، اتوماسیون و بازاریابی دیجیتال — نوشته‌شده به زبان ساده."
+        title="راهنماهای ساده درباره‌ی سایت، ربات و نرم‌افزار"
+        description="نوشته‌هایی کوتاه و بدون اصطلاح فنی، برای وقتی که می‌خواهید پیش از سفارش بدانید چه چیزی لازم دارید."
         breadcrumbs={[{ name: "وبلاگ", href: "/blog" }]}
       />
 
@@ -52,7 +58,7 @@ export default async function BlogPage({
 
             {items.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border py-20 text-center text-muted-foreground">
-                مقاله‌ای یافت نشد.
+                مقاله‌ای پیدا نشد.
               </div>
             ) : (
               <div className="grid gap-6 sm:grid-cols-2">

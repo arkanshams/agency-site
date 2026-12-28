@@ -192,7 +192,7 @@ export default async function PostPage({
             <div className="mt-8 rounded-2xl panel-ink p-6 shadow-soft sm:p-8">
               <h3 className="text-lg font-bold">این مطلب مفید بود؟</h3>
               <p className="mt-2 max-w-md text-sm text-slate-300">
-                در خبرنامه عضو شوید تا جدیدترین مقالات و نکات کسب‌وکار را دریافت کنید.
+                ایمیلتان را بنویسید تا از مقاله‌های تازه باخبر شوید.
               </p>
               <div className="mt-4 max-w-md">
                 <NewsletterForm />
@@ -206,7 +206,7 @@ export default async function PostPage({
       {post.related.length > 0 && (
         <Section className="bg-surface">
           <h2 className="mb-10 text-center text-2xl font-bold md:text-3xl">
-            مقالات مرتبط
+            مقاله‌های مرتبط
           </h2>
           <div className="grid gap-6 md:grid-cols-3">
             {post.related.map((p, i) => (

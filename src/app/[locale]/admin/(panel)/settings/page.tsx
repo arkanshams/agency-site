@@ -86,7 +86,11 @@ export default async function SettingsPage() {
         {/* Stats */}
         <AdminCard className="space-y-5 p-6">
           <h2 className="font-bold">آمار</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="text-sm leading-7 text-muted-foreground">
+            این عددها با عنوان «کارنامه‌ی من در پارس‌کدرز» نمایش داده می‌شوند؛ آن‌ها را مطابق
+            پروفایل‌تان نگه دارید. هر کدام را صفر بگذارید، در سایت نشان داده نمی‌شود.
+          </p>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             <div>
               <label className={label}>پروژه‌ها</label>
               <input name="stats_projects" type="number" defaultValue={stats.projects} className={field} />
@@ -96,12 +100,16 @@ export default async function SettingsPage() {
               <input name="stats_clients" type="number" defaultValue={stats.clients} className={field} />
             </div>
             <div>
-              <label className={label}>سال تجربه</label>
+              <label className={label}>سال عضویت</label>
               <input name="stats_experience" type="number" defaultValue={stats.experienceYears} className={field} />
             </div>
             <div>
-              <label className={label}>رضایت (٪)</label>
+              <label className={label}>پروژه‌ی موفق (٪)</label>
               <input name="stats_satisfaction" type="number" defaultValue={stats.satisfaction} className={field} />
+            </div>
+            <div>
+              <label className={label}>امتیاز از ۱۰</label>
+              <input name="stats_rating" type="number" step="0.01" min="0" max="10" defaultValue={stats.rating} className={field} />
             </div>
           </div>
         </AdminCard>

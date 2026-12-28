@@ -34,7 +34,7 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug);
   if (!project) return {};
   return pageMetadata({
-    title: `${project.title} — مطالعه‌ی موردی`,
+    title: `${project.title} — نمونه‌کار`,
     description: project.summary,
     path: `/portfolio/${project.slug}`,
     ogTitle: project.title,
@@ -131,7 +131,7 @@ export default async function ProjectDetailPage({
         <Section className="!py-14">
           <div className="rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
             <div className="mb-5 flex items-center justify-between gap-3">
-              <h2 className="font-sans text-lg font-bold">نتیجه برای کسب‌وکار</h2>
+              <h2 className="font-sans text-lg font-bold">پروژه در چند عدد</h2>
               {content.placeholder && (
                 <span className="rounded-full border border-dashed border-rule-strong px-2.5 py-0.5 text-xs text-muted-foreground">
                   اعداد نمونه

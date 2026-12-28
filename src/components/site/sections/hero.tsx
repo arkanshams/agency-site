@@ -1,15 +1,16 @@
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getHero, getStats, getContentMode } from "@/lib/settings";
+import { trackRecordRows } from "@/lib/track-record";
 import { toFaDigits } from "@/lib/utils";
 import { Counter } from "@/components/ui/counter";
 import { siteConfig } from "@/config/site";
 
 /**
- * Homepage hero: business-first headline on the start side, and the signature
- * "Live Build Ledger" on the end side — the site's statistics rendered as a
- * structured ledger (hairline rules, tabular figures, saffron highlights).
+ * Homepage hero: headline on the start side, and the track record on the end
+ * side — the Parscoders figures as a structured ledger (hairline rules,
+ * tabular figures, saffron highlights) with a link to check them.
  */
 export async function Hero() {
   const [hero, stats, content, t] = await Promise.all([
@@ -26,18 +27,7 @@ export async function Hero() {
       ]
     : [hero.title, ""];
 
-  const today = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-
-  const rows = [
-    { code: "PRJ", label: t("ledger.projects"), value: stats.projects, suffix: "+" },
-    { code: "CLT", label: t("ledger.clients"), value: stats.clients, suffix: "+" },
-    { code: "EXP", label: t("ledger.experience"), value: stats.experienceYears, suffix: "" },
-    { code: "SAT", label: t("ledger.satisfaction"), value: stats.satisfaction, suffix: "٪" },
-  ];
+  const rows = trackRecordRows(stats, t);
 
   const points = t.raw("points") as string[];
 
@@ -112,7 +102,7 @@ export async function Hero() {
           </div>
         </div>
 
-        {/* Live Build Ledger */}
+        {/* Track record */}
         <div className="animate-fade-up [animation-delay:0.2s] lg:col-span-5">
           <figure
             className="relative overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft-lg"
@@ -122,23 +112,19 @@ export async function Hero() {
             <div className="absolute inset-y-0 start-0 w-1 gradient-brand" aria-hidden />
 
             <header className="flex items-center justify-between gap-4 border-b border-rule-strong px-6 py-4">
-              <div className="flex items-center gap-2.5">
-                <span className="relative flex h-2.5 w-2.5" aria-hidden>
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+              <figcaption id="ledger-title" className="text-sm font-bold">
+                {t("ledger.title")}
+              </figcaption>
+              {content.placeholder && (
+                <span className="rounded-full border border-dashed border-rule-strong px-2.5 py-0.5 text-xs text-muted-foreground">
+                  {t("ledger.sample")}
                 </span>
-                <figcaption id="ledger-title" className="text-sm font-bold">
-                  {t("ledger.title")}
-                </figcaption>
-              </div>
-              <span className="ledger-figure text-xs text-muted-foreground" dir="ltr">
-                {today}
-              </span>
+              )}
             </header>
 
             <dl className="px-6">
               {rows.map((row, i) => (
-                <div key={row.code} className="ledger-row flex items-center gap-3 py-4">
+                <div key={row.key} className="ledger-row flex items-center gap-3 py-4">
                   <span className="ledger-figure w-10 shrink-0 text-[11px] text-muted-foreground" dir="ltr">
                     {toFaDigits(String(i + 1).padStart(2, "0"))}
                   </span>
@@ -151,16 +137,16 @@ export async function Hero() {
               ))}
             </dl>
 
-            <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-rule-strong bg-surface/60 px-6 py-3.5 text-xs">
-              <span className="flex items-center gap-2 text-muted-foreground">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-                {t("ledger.status")}
-              </span>
-              {content.placeholder && (
-                <span className="rounded-full border border-dashed border-rule-strong px-2.5 py-0.5 text-muted-foreground">
-                  {t("ledger.sample")}
-                </span>
-              )}
+            <footer className="border-t border-rule-strong bg-surface/60 text-sm">
+              <a
+                href={siteConfig.parscodersUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-3.5 font-medium text-primary transition-colors hover:bg-primary-soft"
+              >
+                {t("ledger.verify")}
+                <ExternalLink className="h-4 w-4" aria-hidden />
+              </a>
             </footer>
           </figure>
         </div>

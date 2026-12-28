@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import {
   ArrowLeft,
-  Target,
-  Eye,
-  Heart,
+  CalendarCheck,
+  Check,
+  Code2,
+  ExternalLink,
   Handshake,
   Lightbulb,
-  ShieldCheck,
 } from "lucide-react";
-import { getStats, getContentMode } from "@/lib/settings";
+import { getStats } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
+import { trackRecordRows } from "@/lib/track-record";
 import { toFaDigits } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { PageHeader } from "@/components/site/page-header";
@@ -22,74 +24,60 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { personSchema, breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "درباره من — همکار فنی کسب‌وکار شما",
+  title: "درباره من — برنامه‌نویس سایت، ربات و نرم‌افزار",
   description:
-    "ارکان شمس، مهندس نرم‌افزار با تمرکز بر حل مسائل واقعی کسب‌وکار. آشنایی با مأموریت، ارزش‌ها و روش کاری من.",
+    "ارکان شمس، برنامه‌نویس سایت، ربات تلگرام و نرم‌افزار سفارشی. سابقه‌ی کار، روش همکاری و نمونه‌ی پروژه‌هایی که ساخته‌ام.",
   path: "/about",
 });
 
 const values = [
   {
-    icon: Target,
-    title: "تمرکز بر نتیجه",
-    description: "موفقیت من با رشد کسب‌وکار شما سنجیده می‌شود، نه با خطوط کد.",
-  },
-  {
     icon: Handshake,
-    title: "صداقت و شفافیت",
-    description: "اگر چیزی به‌صرفه نباشد، صادقانه می‌گویم؛ حتی اگر پروژه کوچک‌تر شود.",
+    title: "صداقت",
+    description: "اگر کاری به‌صرفه نباشد، می‌گویم؛ حتی اگر پروژه کوچک‌تر شود.",
   },
   {
     icon: Lightbulb,
-    title: "ساده‌سازی",
-    description: "بهترین راهکار، ساده‌ترین راهکاری است که مشکل شما را کامل حل کند.",
+    title: "سادگی",
+    description: "راه ساده‌ای که مشکل را حل کند، از راه پیچیده بهتر است.",
   },
   {
-    icon: ShieldCheck,
-    title: "کیفیت و پایداری",
-    description: "کدی می‌نویسم که سریع، امن و در آینده قابل توسعه باشد.",
+    icon: CalendarCheck,
+    title: "برنامه‌ی روشن",
+    description: "زمان تحویل پیش از شروع مشخص است و در طول کار از پیشرفت خبر دارید.",
+  },
+  {
+    icon: Code2,
+    title: "کد مرتب",
+    description: "طوری می‌نویسم که بعدها هر برنامه‌نویسی بتواند کار را ادامه دهد.",
   },
 ];
 
-const timeline = [
-  {
-    year: "۱۳۹۶",
-    title: "شروع مسیر حرفه‌ای",
-    description: "ورود جدی به دنیای توسعه‌ی نرم‌افزار و ساخت اولین پروژه‌های واقعی.",
-  },
-  {
-    year: "۱۳۹۸",
-    title: "تمرکز بر راهکارهای کسب‌وکار",
-    description: "چرخش از کدنویسی صرف به حل مسائل واقعی کسب‌وکارها با نرم‌افزار.",
-  },
-  {
-    year: "۱۴۰۰",
-    title: "توسعه‌ی تخصص در اتوماسیون و ربات",
-    description: "ساخت ربات، سیستم اتوماسیون و ابزار اختصاصی برای کسب‌وکارها.",
-  },
-  {
-    year: "۱۴۰۳",
-    title: "همکاری‌های بلندمدت",
-    description: "اجرای پروژه‌های پیچیده‌تر و همکاری مستمر با کسب‌وکارهای در حال رشد.",
-  },
+// Work the owner lists on their own public Parscoders profile and portfolio.
+// Add only things that were really built.
+const built = [
+  "ربات صرافی ارز دیجیتال در تلگرام",
+  "سیستم معاملات طلای آب‌شده",
+  "سایت تولید تصویر و ویدیو با هوش مصنوعی",
+  "سیستم نوبت‌دهی پزشکی",
+  "فروشگاه اینترنتی",
+  "سایت فروش بلیت کنسرت",
+  "سایت خدمات حقوقی",
+  "جمع‌آوری خودکار اخبار",
+  "دریافت لحظه‌ای قیمت ارز، طلا و نقره",
 ];
 
 export default async function AboutPage() {
-  const [stats, content] = await Promise.all([getStats(), getContentMode()]);
-  const statItems = [
-    { value: stats.projects, suffix: "+", label: "پروژه‌ی تحویل‌شده" },
-    { value: stats.clients, suffix: "+", label: "مشتری راضی" },
-    { value: stats.experienceYears, suffix: "", label: "سال تجربه" },
-    { value: stats.satisfaction, suffix: "٪", label: "رضایت مشتری" },
-  ];
+  const [stats, t] = await Promise.all([getStats(), getTranslations("hero")]);
+  const rows = trackRecordRows(stats, t);
 
   return (
     <>
       <JsonLd data={[personSchema(), breadcrumbSchema([{ name: "درباره من", url: "/about" }])]} />
       <PageHeader
         eyebrow="درباره من"
-        title="یک همکار فنی، نه‌فقط یک برنامه‌نویس"
-        description={`سلام، من ${siteConfig.brand} هستم. کارم این است که مشکلات کسب‌وکارها را با نرم‌افزار حل کنم و به رشدشان کمک کنم.`}
+        title={`سلام، من ${siteConfig.brand} هستم`}
+        description="سایت، ربات تلگرام و نرم‌افزار سفارشی می‌سازم. از صحبت اول تا راه‌اندازی و پشتیبانی، خودم پای کار هستم."
         breadcrumbs={[{ name: "درباره من", href: "/about" }]}
       />
 
@@ -97,88 +85,99 @@ export default async function AboutPage() {
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <h2 className="text-2xl font-bold md:text-3xl">
-              چرا کارم را دوست دارم
-            </h2>
+            <h2 className="text-2xl font-bold md:text-3xl">چطور کار می‌کنم</h2>
             <div className="prose-content mt-5 max-w-none">
               <p>
-                بیش از {toFaDigits(stats.experienceYears)} سال است که نرم‌افزار
-                می‌سازم، اما چیزی که واقعاً برایم مهم است، کد نیست؛ نتیجه‌ای است که
-                کد برای کسب‌وکار شما می‌سازد. یک فروش بیشتر، یک ساعت صرفه‌جویی، یک
-                مشتری راضی‌تر.
+                علوم کامپیوتر خوانده‌ام
+                {stats.projects > 0 && stats.experienceYears > 0
+                  ? ` و ${toFaDigits(stats.experienceYears)} سال است که عضو پارس‌کدرز هستم. تا امروز ${toFaDigits(stats.projects)} پروژه را آنجا انجام داده‌ام`
+                  : ""}
+                .
               </p>
               <p>
-                در این سال‌ها یاد گرفته‌ام که بهترین راهکار همیشه پیچیده‌ترین نیست.
-                کارم را با گوش‌دادن شروع می‌کنم؛ اول مشکل شما را کامل می‌فهمم و بعد
-                ساده‌ترین راهی را که آن را حل می‌کند پیشنهاد می‌دهم.
+                کار را با چند سؤال شروع می‌کنم: چه کسی قرار است از آن استفاده کند، کدام
+                کار بیشتر وقت می‌گیرد و چه چیزی واقعاً لازم است. بعد ساده‌ترین راهی را
+                پیشنهاد می‌دهم که مشکل را حل کند.
               </p>
               <p>
-                به همکاری‌های یک‌باره اعتقادی ندارم. به‌دنبال ساختن رابطه‌ای بلندمدت
-                هستم که در آن، همراه با رشد کسب‌وکار شما، محصول هم رشد کند.
+                بعد از تحویل هم در دسترسم. چند نفر از کارفرماها برای پروژه‌های بعدی‌شان
+                دوباره سراغم آمده‌اند.
               </p>
             </div>
             <Link
-              href="/contact"
+              href="/testimonials"
               className="mt-8 inline-flex items-center gap-2 rounded-full gradient-brand px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
-              بیایید صحبت کنیم
+              نظر کارفرماها را بخوانید
               <ArrowLeft className="h-4 w-4" />
             </Link>
           </Reveal>
 
-          <Reveal delay={1} className="lg:col-span-5">
-            <div className="grid grid-cols-2 gap-4">
-              {statItems.map((s) => (
-                <div
-                  key={s.label}
-                  className="rounded-2xl border border-border bg-card p-6 text-center shadow-soft"
-                >
-                  <div className="text-3xl font-black gradient-text">
-                    <Counter value={s.value} suffix={s.suffix} />
+          {rows.length > 0 && (
+            <Reveal delay={1} className="lg:col-span-5">
+              <h2 className="mb-4 text-base font-bold">{t("ledger.title")}</h2>
+              <div className="grid grid-cols-2 gap-4">
+                {rows.map((row) => (
+                  <div
+                    key={row.key}
+                    className="rounded-2xl border border-border bg-card p-6 text-center shadow-soft"
+                  >
+                    <div className="text-3xl font-black gradient-text">
+                      <Counter value={row.value} suffix={row.suffix} />
+                    </div>
+                    <div className="mt-1 text-sm text-muted-foreground">{row.label}</div>
                   </div>
-                  <div className="mt-1 text-sm text-muted-foreground">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+                ))}
+              </div>
+              <a
+                href={siteConfig.parscodersUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+              >
+                {t("ledger.verify")}
+                <ExternalLink className="h-4 w-4" aria-hidden />
+              </a>
+            </Reveal>
+          )}
         </div>
       </Section>
 
-      {/* Mission / Vision */}
+      {/* What has been built */}
       <Section className="bg-surface">
-        <div className="grid gap-6 md:grid-cols-2">
-          <Reveal>
-            <div className="h-full rounded-2xl border border-border bg-card p-8 shadow-soft">
-              <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary">
-                <Target className="h-6 w-6" />
-              </div>
-              <h3 className="mb-2 text-xl font-bold">مأموریت من</h3>
-              <p className="leading-8 text-muted-foreground">
-                کمک به کسب‌وکارها برای رشد از طریق نرم‌افزارهایی که واقعاً مشکل حل
-                می‌کنند؛ ساده، سریع و قابل اعتماد.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={1}>
-            <div className="h-full rounded-2xl border border-border bg-card p-8 shadow-soft">
-              <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary">
-                <Eye className="h-6 w-6" />
-              </div>
-              <h3 className="mb-2 text-xl font-bold">چشم‌انداز من</h3>
-              <p className="leading-8 text-muted-foreground">
-                تبدیل‌شدن به قابل‌اعتمادترین همکار فنی برای کسب‌وکارهایی که می‌خواهند
-                با فناوری، یک قدم از رقبا جلوتر باشند.
-              </p>
-            </div>
-          </Reveal>
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              align="start"
+              eyebrow="سابقه‌ی کار"
+              title="چه چیزهایی ساخته‌ام"
+              description="چند نمونه از کارهایی که تا امروز انجام داده‌ام."
+            />
+            <Link
+              href="/portfolio"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            >
+              دیدن نمونه‌کارها با عکس و جزئیات
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+          </div>
+          <ul className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-7">
+            {built.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm leading-7"
+              >
+                <Check className="mt-1 h-5 w-5 shrink-0 text-success" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
       {/* Values */}
       <Section>
-        <SectionHeading eyebrow="ارزش‌ها" title="اصولی که به آن‌ها پایبندم" />
+        <SectionHeading eyebrow="روش من" title="چیزهایی که برایم مهم است" />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => {
             const Icon = v.icon;
@@ -189,44 +188,11 @@ export default async function AboutPage() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mb-2 font-bold">{v.title}</h3>
-                  <p className="text-sm leading-7 text-muted-foreground">
-                    {v.description}
-                  </p>
+                  <p className="text-sm leading-7 text-muted-foreground">{v.description}</p>
                 </div>
               </Reveal>
             );
           })}
-        </div>
-      </Section>
-
-      {/* Timeline */}
-      <Section className="bg-surface">
-        <SectionHeading
-          eyebrow="مسیر من"
-          title="نگاهی به مسیر حرفه‌ای"
-          description={
-            content.placeholder
-              ? "سال‌ها و رویدادهای زیر نمونه هستند و با سوابق واقعی جایگزین می‌شوند."
-              : undefined
-          }
-        />
-        <div className="mx-auto mt-14 max-w-3xl">
-          <div className="relative border-s-2 border-border ps-8">
-            {timeline.map((item, i) => (
-              <Reveal key={item.year} delay={i}>
-                <div className="relative mb-10 last:mb-0">
-                  <span className="absolute -start-[2.6rem] grid h-8 w-8 place-items-center rounded-full gradient-brand text-xs font-bold text-primary-foreground">
-                    <Heart className="h-3.5 w-3.5" />
-                  </span>
-                  <div className="text-sm font-bold text-primary">{item.year}</div>
-                  <h3 className="mt-1 text-lg font-bold">{item.title}</h3>
-                  <p className="mt-1 text-sm leading-7 text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </Section>
 

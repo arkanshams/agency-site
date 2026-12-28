@@ -10,7 +10,7 @@ import { breadcrumbSchema, organizationSchema } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   title: "تماس — درخواست پروژه و مشاوره‌ی رایگان",
   description:
-    "برای درخواست پروژه یا مشاوره‌ی رایگان تماس بگیرید. فرم تماس، ایمیل، تلفن، تلگرام و واتساپ. معمولاً کمتر از ۲۴ ساعت پاسخ می‌دهم.",
+    "برای سفارش سایت، ربات یا نرم‌افزار پیام بدهید: فرم تماس، ایمیل، تلفن، تلگرام و واتساپ. مشاوره‌ی اولیه رایگان است و معمولاً تا ۲۴ ساعت جواب می‌دهم.",
   path: "/contact",
 });
 
@@ -35,7 +35,7 @@ export default async function ContactPage() {
     {
       icon: Send,
       label: "تلگرام",
-      value: "گفت‌وگوی مستقیم",
+      value: "پیام در تلگرام",
       href: contact.telegram,
       external: true,
     },
@@ -55,8 +55,8 @@ export default async function ContactPage() {
       />
       <PageHeader
         eyebrow="تماس"
-        title="بیایید پروژه‌ی شما را شروع کنیم"
-        description="یک پیام کوتاه بفرستید یا از هر کانالی که راحت‌ترید تماس بگیرید. مشاوره‌ی اولیه کاملاً رایگان است."
+        title="درباره‌ی پروژه‌تان بنویسید"
+        description="چند خط کافی است. فرم را پر کنید یا در تلگرام و واتساپ پیام بدهید؛ معمولاً تا ۲۴ ساعت جواب می‌دهم و مشاوره‌ی اولیه رایگان است."
         breadcrumbs={[{ name: "تماس", href: "/contact" }]}
       />
 
@@ -111,26 +111,6 @@ export default async function ContactPage() {
                     {contact.location}
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Map placeholder */}
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border shadow-soft">
-              <div className="absolute inset-0 bg-grid opacity-60" />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 70%)",
-                }}
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                <span className="grid h-12 w-12 place-items-center rounded-full gradient-brand text-primary-foreground shadow-soft">
-                  <MapPin className="h-6 w-6" />
-                </span>
-                <span className="text-sm font-medium text-muted-foreground">
-                  {contact.location}
-                </span>
               </div>
             </div>
           </div>

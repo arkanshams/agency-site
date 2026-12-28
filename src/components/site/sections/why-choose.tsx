@@ -1,16 +1,9 @@
-import {
-  Target,
-  MessageSquare,
-  ShieldCheck,
-  Gauge,
-  Repeat,
-  Headset,
-} from "lucide-react";
+import { MessageSquare, ListChecks, Target, Headset } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 
-const icons = [Target, MessageSquare, Gauge, ShieldCheck, Repeat, Headset];
+const icons = [MessageSquare, ListChecks, Target, Headset];
 
 export async function WhyChoose() {
   const t = await getTranslations("why");
@@ -24,11 +17,11 @@ export async function WhyChoose() {
         description={t("description")}
       />
 
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((reason, i) => {
           const Icon = icons[i % icons.length];
           return (
-            <Reveal key={reason.title} delay={i % 3}>
+            <Reveal key={reason.title} delay={i % 4}>
               <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg">
                 <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary">
                   <Icon className="h-6 w-6" strokeWidth={1.75} />

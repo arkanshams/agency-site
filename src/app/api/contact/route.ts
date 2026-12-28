@@ -49,7 +49,7 @@ export async function POST(req: Request) {
       }),
       sendEmail({
         to: data.email,
-        subject: `پیام شما دریافت شد — ${siteConfig.brand}`,
+        subject: `پیامتان رسید — ${siteConfig.brand}`,
         html: contactAutoReplyHtml(data.name, siteConfig.brand),
       }),
     ]);

@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "نظرات مشتریان — تجربه‌ی همکاری",
     description:
-      "نظرات و تجربه‌ی واقعی کسب‌وکارهایی که با من همکاری کرده‌اند. رضایت مشتری، بهترین معرفی‌نامه‌ی من است.",
+      "نظر کارفرماهایی که برای ساخت سایت، ربات تلگرام و نرم‌افزار با ارکان شمس کار کرده‌اند، همراه با عنوان پروژه.",
     path: "/testimonials",
     // Indexed once at least one genuine review exists.
     noIndex: testimonials.every(isSampleTestimonial),
@@ -53,14 +53,14 @@ export default async function TestimonialsPage() {
       />
       <PageHeader
         eyebrow="نظرات مشتریان"
-        title="آنچه مشتریان درباره‌ی همکاری می‌گویند"
-        description="اعتماد و رضایت کسب‌وکارهایی که با هم کار کردیم، ارزشمندترین دستاورد من است."
+        title="مشتری‌ها چه می‌گویند؟"
+        description="نظر کارفرماهایی که با هم کار کرده‌ایم، همراه با عنوان پروژه؛ جدیدترین‌ها اول."
         breadcrumbs={[{ name: "نظرات مشتریان", href: "/testimonials" }]}
       >
         {real.length > 0 && (
           <div className="mt-8 inline-flex items-center gap-4 rounded-2xl border border-border bg-card px-6 py-4 shadow-soft">
             <div className="text-3xl font-black gradient-text">
-              {toFaDigits(avg.toFixed(1))}
+              {toFaDigits(avg.toFixed(1)).replace(".", "٫")}
             </div>
             <div>
               <RatingStars rating={Math.round(avg)} />

@@ -15,13 +15,13 @@ export const serviceGroups: ServiceGroup[] = [
   {
     id: "web",
     title: "وب‌سایت و فروشگاه اینترنتی",
-    description: "حضور آنلاین حرفه‌ای که مشتری جذب می‌کند و می‌فروشد.",
+    description: "برای معرفی کار، فروش و گرفتن سفارش در اینترنت.",
     slugs: ["website-design", "online-store", "corporate-website", "landing-page", "marketplace"],
   },
   {
     id: "systems",
     title: "نرم‌افزار و سیستم‌های مدیریت",
-    description: "ابزارهای اختصاصی برای مدیریت فروش، مشتری، مالی و عملیات.",
+    description: "برای مدیریت فروش، مشتری، مالی و کارهای داخلی.",
     slugs: [
       "web-application",
       "custom-management-system",
@@ -34,7 +34,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     id: "automation",
     title: "ربات، اتوماسیون و هوش مصنوعی",
-    description: "کارهای تکراری را به سیستم بسپارید و زمان تیم را آزاد کنید.",
+    description: "برای وقتی که کارهای تکراری وقت زیادی می‌گیرد.",
     slugs: [
       "telegram-bot",
       "telegram-mini-app",
@@ -45,14 +45,14 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     id: "data",
-    title: "داده و اتصال سیستم‌ها",
-    description: "جمع‌آوری خودکار داده و اتصال نرم‌افزارهای مختلف به هم.",
+    title: "جمع‌آوری داده و اتصال نرم‌افزارها",
+    description: "برای گرفتن خودکار اطلاعات از سایت‌ها و وصل‌کردن برنامه‌ها به هم.",
     slugs: ["web-scraping", "crawler-development", "api-integration", "news-aggregation"],
   },
   {
     id: "industry",
-    title: "پلتفرم‌های تخصصی صنایع",
-    description: "راهکارهای آماده‌ی توسعه برای حوزه‌های مشخص.",
+    title: "نرم‌افزار مخصوص صنف شما",
+    description: "برای کلینیک، آموزشگاه، املاک، دفتر وکالت، اقامتگاه و کارهای نوبتی.",
     slugs: [
       "booking-system",
       "reservation-system",
@@ -67,5 +67,5 @@ export const serviceGroups: ServiceGroup[] = [
 export const otherServicesGroup = {
   id: "other",
   title: "سایر خدمات",
-  description: "خدمات دیگری که برای کسب‌وکارها ارائه می‌کنم.",
+  description: "خدمات دیگری که ارائه می‌کنم.",
 };

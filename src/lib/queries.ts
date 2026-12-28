@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { isSampleTestimonial } from "@/lib/sample-content";
+import { isSampleProject, isSampleTestimonial } from "@/lib/sample-content";
 import { prisma } from "@/lib/prisma";
 import { parseJSON } from "@/lib/utils";
 import type {
@@ -53,34 +53,39 @@ export const getServiceBySlug = cache(async (slug: string) => {
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-export const getProjects = cache(async (category?: string) => {
-  return prisma.project.findMany({
-    where: {
-      published: true,
-      ...(category && category !== "all" ? { category } : {}),
-    },
+/**
+ * Published projects. The seeded samples only fill the page until the first
+ * real project is published; after that they stay out of sight (they are not
+ * deleted), so invented results never sit next to real work.
+ */
+const getVisibleProjects = cache(async () => {
+  const all = await prisma.project.findMany({
+    where: { published: true },
     orderBy: [{ featured: "desc" }, { order: "asc" }],
   });
+  const real = all.filter((p) => !isSampleProject(p));
+  return real.length > 0 ? real : all;
+});
+
+export const getProjects = cache(async (category?: string) => {
+  const projects = await getVisibleProjects();
+  return category && category !== "all"
+    ? projects.filter((p) => p.category === category)
+    : projects;
 });
 
 export const getFeaturedProjects = cache(async (limit = 3) => {
-  return prisma.project.findMany({
-    where: { published: true, featured: true },
-    orderBy: { order: "asc" },
-    take: limit,
-  });
+  const projects = await getVisibleProjects();
+  return projects.filter((p) => p.featured).slice(0, limit);
 });
 
 export const getProjectBySlug = cache(async (slug: string) => {
-  const p = await prisma.project.findFirst({
-    where: { slug, published: true },
-  });
+  const projects = await getVisibleProjects();
+  const p = projects.find((project) => project.slug === slug);
   if (!p) return null;
-  const related = await prisma.project.findMany({
-    where: { published: true, category: p.category, NOT: { id: p.id } },
-    orderBy: { order: "asc" },
-    take: 3,
-  });
+  const related = projects
+    .filter((project) => project.category === p.category && project.id !== p.id)
+    .slice(0, 3);
   return {
     ...p,
     featuresList: parseJSON<string[]>(p.features, []),

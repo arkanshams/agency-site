@@ -4,6 +4,7 @@ import { RatingStars } from "@/components/ui/rating-stars";
 import { isImportedReview } from "@/lib/reviews/source";
 import { cn } from "@/lib/utils";
 import type { Testimonial } from "@prisma/client";
+import { ReviewText } from "./review-text";
 
 export function TestimonialCard({
   testimonial,
@@ -21,9 +22,11 @@ export function TestimonialCard({
     >
       <Quote className="absolute end-6 top-6 h-8 w-8 text-primary/15" />
       <RatingStars rating={testimonial.rating} className="mb-4 self-start" />
-      <blockquote className="mb-6 flex-1 whitespace-pre-line leading-8 text-foreground/90">
-        «{testimonial.review}»
-      </blockquote>
+      <ReviewText
+        review={testimonial.review}
+        clientName={testimonial.clientName}
+        projectName={testimonial.projectName}
+      />
       <figcaption className="flex items-center gap-3 border-t border-border pt-5">
         <Avatar name={testimonial.clientName} src={testimonial.avatar} size={44} className="shrink-0" />
         <div className="min-w-0">

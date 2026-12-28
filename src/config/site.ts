@@ -7,12 +7,13 @@
 
 export const siteConfig = {
   // --- Identity ---
-  name: "Arkans Shams | ارکان شمس",
+  name: "ارکان شمس",
+  latinName: "Arkan Shams",
   brand: "ارکان شمس",
-  role: "مهندس نرم‌افزار و توسعه‌دهنده‌ی راهکارهای کسب‌وکار",
+  role: "برنامه‌نویس سایت، ربات تلگرام و نرم‌افزار سفارشی",
   tagline: "نرم‌افزاری که کسب‌وکار شما را جلو می‌برد",
   description:
-    "طراحی و ساخت وب‌سایت، فروشگاه اینترنتی، اپلیکیشن وب، ربات تلگرام، سیستم‌های مدیریت سفارشی و اتوماسیون کسب‌وکار — با تمرکز بر حل مسئله‌ی واقعی و رشد فروش شما.",
+    "طراحی وب‌سایت، فروشگاه اینترنتی، ربات تلگرام، نرم‌افزار سفارشی و اتوماسیون. از مشاوره‌ی رایگان تا راه‌اندازی و پشتیبانی، مستقیم با ارکان شمس کار می‌کنید.",
   locale: "fa_IR",
   dir: "rtl" as const,
   lang: "fa" as const,
@@ -33,24 +34,19 @@ export const siteConfig = {
     hours: "شنبه تا چهارشنبه، ۹ تا ۱۸",
   },
 
-  // --- Social ---
-  social: {
-    github: "https://github.com/",
-    linkedin: "https://linkedin.com/in/",
-    twitter: "https://twitter.com/",
-    instagram: "https://instagram.com/",
-    telegram: "https://t.me/Arkan_Shams",
-  },
-
   // Public freelancer profile that employer reviews are imported from.
   parscodersUrl: "https://parscoders.com/resume/112628/arkan-shams",
 
-  // --- Trust stats (also editable via admin settings) ---
+  // --- Track record (also editable via admin settings) ---
+  // Read from the Parscoders profile above on 2026-12-28 and shown on the site
+  // as such: 75 finished projects, 9.97/10 from 75 employer votes, 97.4%
+  // success rate, member for seven years. A value of 0 hides that row.
   stats: {
-    projects: 120,
-    clients: 80,
-    experienceYears: 8,
-    satisfaction: 98,
+    projects: 75,
+    clients: 0,
+    experienceYears: 7,
+    satisfaction: 97,
+    rating: 9.97,
   },
 
   // --- SEO defaults ---
@@ -71,7 +67,6 @@ export const siteConfig = {
       "هوش مصنوعی",
       "برنامه‌نویس فریلنسر",
     ],
-    twitterHandle: "@arkan_shams",
   },
 
   ogImage: "/og/default.png",
@@ -104,22 +99,20 @@ export const footerNav = [
     ],
   },
   {
-    title: "شرکت",
+    title: "آشنایی با من",
     links: [
       { title: "درباره من", href: "/about" },
       { title: "نمونه‌کارها", href: "/portfolio" },
-      { title: "وبلاگ", href: "/blog" },
       { title: "نظرات مشتریان", href: "/testimonials" },
-      { title: "تماس", href: "/contact" },
+      { title: "وبلاگ", href: "/blog" },
     ],
   },
   {
-    title: "منابع",
+    title: "شروع همکاری",
     links: [
       { title: "درخواست پروژه", href: "/contact" },
+      { title: "همه‌ی خدمات", href: "/services" },
       { title: "سؤالات متداول", href: "/#faq" },
-      { title: "نقشه سایت", href: "/sitemap.xml" },
-      { title: "خبرخوان RSS", href: "/rss.xml" },
     ],
   },
 ] as const;

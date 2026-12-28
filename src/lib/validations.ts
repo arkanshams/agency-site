@@ -12,8 +12,8 @@ export const contactSchema = z.object({
   budget: z.string().max(40).optional().or(z.literal("")),
   message: z
     .string()
-    .min(10, "پیام باید حداقل ۱۰ کاراکتر باشد")
-    .max(3000, "پیام خیلی طولانی است"),
+    .min(10, "کمی بیشتر توضیح دهید (دست‌کم ۱۰ حرف)")
+    .max(3000, "پیام خیلی طولانی است؛ کمی کوتاه‌ترش کنید"),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

@@ -13,9 +13,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { projectCategories } from "../../../../../prisma/data/projects";
 
 export const metadata: Metadata = pageMetadata({
-  title: "نمونه‌کارها — مطالعات موردی پروژه‌ها",
+  title: "نمونه‌کارها — سایت، ربات و نرم‌افزار",
   description:
-    "مجموعه‌ای از پروژه‌های موفق: فروشگاه اینترنتی، اپلیکیشن وب، CRM، ربات تلگرام و داشبورد. نتایج واقعی برای کسب‌وکارهای واقعی.",
+    "نمونه‌کارهای ارکان شمس: سایت، فروشگاه اینترنتی، ربات تلگرام و نرم‌افزار سفارشی. در هر پروژه مشکل، راه‌حل و امکانات ساخته‌شده را می‌بینید.",
   path: "/portfolio",
 });
 
@@ -25,22 +25,26 @@ export default async function PortfolioPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const { category = "all" } = await searchParams;
-  const projects = await getProjects(category);
+  const [projects, all] = await Promise.all([getProjects(category), getProjects()]);
+  // Only offer filters that lead somewhere.
+  const categories = projectCategories.filter(
+    (c) => c.key === "all" || all.some((p) => p.category === c.key)
+  );
 
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "نمونه‌کارها", url: "/portfolio" }])} />
       <PageHeader
         eyebrow="نمونه‌کارها"
-        title="از مسئله‌ی کسب‌وکار تا راهکار نرم‌افزاری"
-        description="هر پروژه یک داستان است: مشکل کسب‌وکار، راهکاری که ساختم و نتیجه‌ای که به‌دست آمد."
+        title="پروژه‌هایی که ساخته‌ام"
+        description="در هر پروژه می‌بینید مشکل چه بود، چه چیزی ساختم و چه امکاناتی دارد."
         breadcrumbs={[{ name: "نمونه‌کارها", href: "/portfolio" }]}
       />
 
       <Section>
         {/* Filters */}
         <div className="mb-12 flex flex-wrap justify-center gap-2">
-          {projectCategories.map((cat) => {
+          {categories.map((cat) => {
             const active = category === cat.key;
             return (
               <Link

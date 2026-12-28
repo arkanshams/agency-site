@@ -58,10 +58,9 @@ export function ContactForm() {
     return (
       <div className="flex flex-col items-center justify-center rounded-2xl border border-success/30 bg-success/5 p-10 text-center">
         <CheckCircle2 className="mb-4 h-14 w-14 text-success" />
-        <h3 className="text-xl font-bold">پیام شما دریافت شد!</h3>
+        <h3 className="text-xl font-bold">پیامتان رسید</h3>
         <p className="mt-2 max-w-sm text-sm leading-7 text-muted-foreground">
-          ممنون که تماس گرفتید. در کوتاه‌ترین زمان (معمولاً کمتر از ۲۴ ساعت) پاسخ شما
-          را می‌دهم.
+          ممنون که نوشتید. معمولاً تا ۲۴ ساعت جواب می‌دهم.
         </p>
         <button
           onClick={() => setState("idle")}
@@ -117,7 +116,7 @@ export function ContactForm() {
 
         <div>
           <label className={labelBase} htmlFor="phone">
-            شماره تماس
+            شماره تماس <span className="text-muted-foreground">(اختیاری)</span>
           </label>
           <input
             id="phone"
@@ -130,7 +129,7 @@ export function ContactForm() {
 
         <div>
           <label className={labelBase} htmlFor="service">
-            نوع خدمت
+            چه چیزی لازم دارید؟ <span className="text-muted-foreground">(اختیاری)</span>
           </label>
           <select id="service" {...register("service")} className={cn(inputBase, "border-input")}>
             <option value="">انتخاب کنید…</option>
@@ -144,7 +143,7 @@ export function ContactForm() {
 
         <div className="sm:col-span-2">
           <label className={labelBase} htmlFor="budget">
-            بودجه‌ی تقریبی
+            بودجه‌ی تقریبی <span className="text-muted-foreground">(اختیاری)</span>
           </label>
           <select id="budget" {...register("budget")} className={cn(inputBase, "border-input")}>
             <option value="">انتخاب کنید…</option>
@@ -168,7 +167,7 @@ export function ContactForm() {
               "w-full rounded-xl border bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-primary",
               errors.message ? "border-danger" : "border-input"
             )}
-            placeholder="هدف پروژه، مشکلی که می‌خواهید حل کنید و هر جزئیاتی که به ذهنتان می‌رسد…"
+            placeholder="مثلاً: فروشگاه لباس دارم و می‌خواهم مشتری‌ها در تلگرام سفارش بدهند."
           />
           {errors.message && (
             <p className="mt-1.5 text-xs text-danger">{errors.message.message}</p>
@@ -192,7 +191,7 @@ export function ContactForm() {
           <Loader2 className="h-5 w-5 animate-spin" />
         ) : (
           <>
-            ارسال درخواست پروژه
+            ارسال پیام
             <Send className="h-5 w-5" />
           </>
         )}
